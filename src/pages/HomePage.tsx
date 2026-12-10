@@ -6,8 +6,10 @@ import { MetricsSection } from '../components/MetricsSection';
 import { ProcessSection } from '../components/ProcessSection';
 import { ServicesSection } from '../components/ServicesSection';
 import { WorksSection } from '../components/WorksSection';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 export const HomePage: React.FC = () => {
+  useDocumentTitle();
   return (
     <>
       <HeroSection />

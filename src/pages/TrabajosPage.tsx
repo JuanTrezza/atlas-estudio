@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { AbstractPlate } from '../components/AbstractPlate';
 import { TextReveal } from '../components/MotionPrimitives';
 import { DisciplineKey, PROJECTS } from '../data/studioData';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 const CATEGORY_FILTERS: { key: DisciplineKey; label: string }[] = [
   { key: 'all', label: 'TODOS' },
@@ -14,6 +15,7 @@ const CATEGORY_FILTERS: { key: DisciplineKey; label: string }[] = [
 ];
 
 export const TrabajosPage: React.FC = () => {
+  useDocumentTitle('Trabajos');
   const [filter, setFilter] = useState<DisciplineKey>('all');
 
   const filtered = useMemo(() => {

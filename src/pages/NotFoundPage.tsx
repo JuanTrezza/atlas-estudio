@@ -2,8 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { AbstractPlate } from '../components/AbstractPlate';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 export const NotFoundPage: React.FC = () => {
+  useDocumentTitle('Página no encontrada');
   return (
     <section className="relative px-gutter-md md:px-page-margin py-section border-b border-outline">
       <span

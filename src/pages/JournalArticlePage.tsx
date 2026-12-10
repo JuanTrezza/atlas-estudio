@@ -4,12 +4,15 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { AbstractPlate } from '../components/AbstractPlate';
 import { TextReveal } from '../components/MotionPrimitives';
 import { JOURNAL_ARTICLES } from '../data/studioData';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 export const JournalArticlePage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
 
   const index = JOURNAL_ARTICLES.findIndex((a) => a.slug === slug);
   const article = index >= 0 ? JOURNAL_ARTICLES[index] : undefined;
+
+  useDocumentTitle(article ? article.title : 'Artículo no encontrado');
 
   if (!article) {
     return (

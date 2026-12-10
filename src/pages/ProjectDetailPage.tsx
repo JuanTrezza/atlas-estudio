@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { AbstractPlate } from '../components/AbstractPlate';
 import { TextReveal } from '../components/MotionPrimitives';
 import { PROJECTS } from '../data/studioData';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 export const ProjectDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -11,6 +12,8 @@ export const ProjectDetailPage: React.FC = () => {
 
   const index = PROJECTS.findIndex((p) => p.slug === slug);
   const project = index >= 0 ? PROJECTS[index] : undefined;
+
+  useDocumentTitle(project ? project.title : 'Proyecto no encontrado');
 
   if (!project) {
     return (

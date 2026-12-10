@@ -1,6 +1,0 @@
-{
-  "name": "ATLAS — Estudio Creativo Independiente",
-  "description": "Estudio creativo independiente en Buenos Aires especializado en identidades visuales, archivos digitales y sistemas de movimiento cultural.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

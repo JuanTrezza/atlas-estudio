@@ -2,6 +2,7 @@ import React from 'react';
 import { useLocation } from 'react-router-dom';
 import { ContactSection } from '../components/ContactSection';
 import { STUDIO_LOCATIONS } from '../data/studioData';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 interface ContactLocationState {
   prefillService?: string;
@@ -9,6 +10,7 @@ interface ContactLocationState {
 }
 
 export const ContactoPage: React.FC = () => {
+  useDocumentTitle('Contacto');
   const location = useLocation();
   const state = (location.state as ContactLocationState | null) || null;
 

@@ -101,6 +101,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenChannel }) => {
           </span>
         </div>
       </div>
+
+      <p className="mt-gutter-lg pt-gutter-md border-t border-outline-subtle font-label text-[11px] leading-snug text-muted">
+        Proyecto de portfolio — estudio ficticio. Los casos, nombres y datos son de ejemplo.
+      </p>
     </footer>
   );
 };

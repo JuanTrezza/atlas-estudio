@@ -4,8 +4,10 @@ import { ArrowRight } from 'lucide-react';
 import { TextReveal } from '../components/MotionPrimitives';
 import { ProcessSection } from '../components/ProcessSection';
 import { ENGAGEMENT_MODELS, SERVICES } from '../data/studioData';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 export const ServiciosPage: React.FC = () => {
+  useDocumentTitle('Servicios');
   const navigate = useNavigate();
 
   const handleRequestScope = (title: string) => {

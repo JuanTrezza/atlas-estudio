@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { AbstractPlate } from '../components/AbstractPlate';
 import { TextReveal } from '../components/MotionPrimitives';
 import { JOURNAL_ARTICLES, JournalCategory } from '../data/studioData';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 const JOURNAL_FILTERS: { key: JournalCategory; label: string }[] = [
   { key: 'all', label: 'TODOS' },
@@ -14,6 +15,7 @@ const JOURNAL_FILTERS: { key: JournalCategory; label: string }[] = [
 ];
 
 export const JournalPage: React.FC = () => {
+  useDocumentTitle('Journal');
   const [category, setCategory] = useState<JournalCategory>('all');
 
   const articles = useMemo(() => {

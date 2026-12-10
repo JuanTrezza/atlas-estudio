@@ -5,8 +5,10 @@ import { AbstractPlate } from '../components/AbstractPlate';
 import { MetricsSection } from '../components/MetricsSection';
 import { TextReveal } from '../components/MotionPrimitives';
 import { AWARDS, STUDIO_LOCATIONS, TEAM_MEMBERS } from '../data/studioData';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 export const EstudioPage: React.FC = () => {
+  useDocumentTitle('Estudio');
   return (
     <div>
       {/* Header */}
