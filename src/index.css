@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  html,
+  body {
+    background-color: #EDE8DC;
+    color: #0D0D0D;
+    font-family: "DM Sans", sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #FF3B1F;
+    color: #0D0D0D;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #FF3B1F;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes atlas-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-atlas-marquee {
+  display: flex;
+  width: max-content;
+  animation: atlas-marquee 24s linear infinite;
+}
+
+.animate-atlas-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-atlas-marquee {
+    animation: none;
+  }
+}
+
+.atlas-display-xl {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.35rem, 9.2vw, 8.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+}
+
+.atlas-display-stat {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-size: clamp(3.5rem, 10vw, 10rem);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+}
+
+.atlas-display-lg {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 5vw, 4.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+}

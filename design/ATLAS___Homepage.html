@@ -1,0 +1,715 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATLAS — Estudio Creativo Independiente</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b7b1a302bb67b6b6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#EDE8DC',
+        'near-black': '#0D0D0D',
+        'vermilion': '#FF3B1F',
+        'surface': '#EDE8DC',
+        'on-surface': '#0D0D0D',
+        'surface-inverted': '#0D0D0D',
+        'on-surface-inverted': '#EDE8DC',
+        'primary': '#0D0D0D',
+        'on-primary': '#EDE8DC',
+        'accent': '#FF3B1F',
+        'on-accent': '#0D0D0D',
+        'muted': '#49473E',
+        'muted-inverted': '#AFABA0',
+        'outline': '#0D0D0D',
+        'outline-subtle': '#CBC6BB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Archivo Narrow"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['136px', { lineHeight: '0.85', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '0.92', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'display-stat': ['160px', { lineHeight: '0.88', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'display-stat-mobile': ['32px', { lineHeight: '0.95', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'display-lg': ['72px', { lineHeight: '0.96', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '1.0', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '1.02', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '1.05', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '1.1', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '1.15', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '1.15', letterSpacing: '0em', fontWeight: '700' }],
+        'body-lg': ['44px', { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'body-lg-mobile': ['24px', { lineHeight: '1.3', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.6', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '1.2', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '1.2', letterSpacing: '0.1em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '1.2', letterSpacing: '0.12em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'marquee-scroll': '24000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'marquee-scroll': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'marquee-scroll': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo+Narrow:wght@700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes atlas-marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-atlas-marquee {
+      display: flex;
+      width: max-content;
+      animation: atlas-marquee 24s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-atlas-marquee {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+
+  <!-- Contenedor Principal de Afiche con Grilla de 12 Columnas y Reglas Perimetrales -->
+  <div class="relative min-h-screen w-full bg-surface text-on-surface border-x border-outline">
+
+    <!-- Grilla Visible de 12 Columnas (Detrás del Contenido) -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 px-page-margin">
+      <div class="grid grid-cols-12 h-full w-full border-l border-outline-subtle">
+        <div class="border-r border-outline-subtle h-full"></div>
+        <div class="border-r border-outline-subtle h-full"></div>
+        <div class="border-r border-outline-subtle h-full"></div>
+        <div class="border-r border-outline-subtle h-full"></div>
+        <div class="border-r border-outline-subtle h-full"></div>
+        <div class="border-r border-outline-subtle h-full"></div>
+        <div class="border-r border-outline-subtle h-full"></div>
+        <div class="border-r border-outline-subtle h-full"></div>
+        <div class="border-r border-outline-subtle h-full"></div>
+        <div class="border-r border-outline-subtle h-full"></div>
+        <div class="border-r border-outline-subtle h-full"></div>
+        <div class="border-r border-outline-subtle h-full"></div>
+      </div>
+    </div>
+
+    <!-- Reglas Laterales con Marcas SVG -->
+    <div aria-hidden="true" class="pointer-events-none absolute left-0 top-0 bottom-0 w-4 z-20 hidden lg:flex flex-col justify-between border-r border-outline-subtle bg-surface">
+      <svg class="w-full h-full text-outline" preserveAspectRatio="none">
+        <defs>
+          <pattern id="ruler-ticks-left" width="16" height="40" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="10" y2="0" stroke="currentColor" stroke-width="1"></line>
+            <line x1="0" y1="10" x2="4" y2="10" stroke="currentColor" stroke-width="1"></line>
+            <line x1="0" y1="20" x2="6" y2="20" stroke="currentColor" stroke-width="1"></line>
+            <line x1="0" y1="30" x2="4" y2="30" stroke="currentColor" stroke-width="1"></line>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#ruler-ticks-left)"></rect>
+      </svg>
+    </div>
+
+    <div aria-hidden="true" class="pointer-events-none absolute right-0 top-0 bottom-0 w-4 z-20 hidden lg:flex flex-col justify-between border-l border-outline-subtle bg-surface">
+      <svg class="w-full h-full text-outline" preserveAspectRatio="none">
+        <defs>
+          <pattern id="ruler-ticks-right" width="16" height="40" patternUnits="userSpaceOnUse">
+            <line x1="6" y1="0" x2="16" y2="0" stroke="currentColor" stroke-width="1"></line>
+            <line x1="12" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1"></line>
+            <line x1="10" y1="20" x2="16" y2="20" stroke="currentColor" stroke-width="1"></line>
+            <line x1="12" y1="30" x2="16" y2="30" stroke="currentColor" stroke-width="1"></line>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#ruler-ticks-right)"></rect>
+      </svg>
+    </div>
+
+    <!-- Barra Superior -->
+    <header class="relative z-30 sticky top-0 bg-surface border-b border-outline px-page-margin">
+      <div class="grid grid-cols-12 items-center py-gutter-md">
+        <!-- Izquierda: Logo -->
+        <div class="col-span-4 flex items-center gap-gutter-sm">
+          <a href="#top" class="inline-flex items-center gap-gutter-sm text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change">
+            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="1" y="1" width="18" height="18"></rect>
+              <line x1="10" y1="1" x2="10" y2="19"></line>
+              <line x1="1" y1="10" x2="19" y2="10"></line>
+              <circle cx="10" cy="10" r="4"></circle>
+            </svg>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase tracking-tight">ATLAS</span>
+          </a>
+        </div>
+
+        <!-- Centro: Navegación Mono -->
+        <nav aria-label="Navegación Principal" class="col-span-5 hidden md:flex items-center justify-center gap-gutter-xl">
+          <a href="#work" class="font-label text-label-md uppercase text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">TRABAJOS</span>
+          </a>
+          <a href="#manifesto" class="font-label text-label-md uppercase text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">MANIFIESTO</span>
+          </a>
+          <a href="#services" class="font-label text-label-md uppercase text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">SERVICIOS</span>
+          </a>
+          <a href="#process" class="font-label text-label-md uppercase text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">PROCESO</span>
+          </a>
+        </nav>
+
+        <!-- Derecha: Botón CONTACTO -->
+        <div class="col-span-8 md:col-span-3 flex justify-end">
+          <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline rounded-none font-label text-label-md uppercase tracking-widest transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-on-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span data-design-text-token="label-md">CONTACTO</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="relative z-10">
+
+      <!-- SECCIÓN 1: HERO -->
+      <section class="relative border-b border-outline">
+        <!-- Cruces de Registro -->
+        <span aria-hidden="true" class="absolute top-3 left-6 font-label text-label-sm text-on-surface select-none">+</span>
+        <span aria-hidden="true" class="absolute top-3 right-6 font-label text-label-sm text-on-surface select-none">+</span>
+
+        <div class="px-page-margin pt-gutter-xl pb-gutter-xl">
+          <!-- Banda Superior de Metadatos -->
+          <div class="grid grid-cols-12 gap-gutter-md pb-gutter-lg border-b border-outline">
+            <div class="col-span-6 md:col-span-4">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">ESTUDIO CREATIVO INDEPENDIENTE</span>
+            </div>
+            <div class="col-span-6 md:col-span-4 md:text-center">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-muted">BUENOS AIRES — EST. 2019</span>
+            </div>
+            <div class="col-span-12 md:col-span-4 md:text-right">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-muted tabular-nums">34.6037° S, 58.3816° O</span>
+            </div>
+          </div>
+
+          <!-- Titular Gigante de 3 Líneas a Ancho Completo -->
+          <div class="pt-gutter-xl pb-gutter-xl">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl uppercase text-on-surface tracking-tight">
+              <span class="block">IDENTIDADES,</span>
+              <span class="block">SITIOS WEB Y</span>
+              <span class="block">MOVIMIENTO CULTURAL</span>
+            </h1>
+          </div>
+
+          <!-- Subtexto Mono + Placa Geométrica Negra -->
+          <div class="grid grid-cols-12 gap-gutter-lg items-center pt-gutter-lg border-t border-outline">
+            <div class="col-span-12 md:col-span-6 flex flex-col gap-gutter-md">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface max-w-xl">
+                DISEÑAMOS SISTEMAS VISUALES RIGUROSOS PARA MUSEOS, EDITORIALES, BIENALES Y ESTUDIOS DE ARQUITECTURA.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-lg">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-muted">DISCIPLINAS: IDENTIDAD / DIGITAL / MOVIMIENTO</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-muted">ESTADO: ACEPTANDO ENCARGOS Q1/Q2</span>
+              </div>
+            </div>
+
+            <!-- Composición Geométrica Minimalista (Placa de Afiche Suizo) -->
+            <div class="col-span-12 md:col-span-6">
+              <div class="w-full border border-outline bg-surface-inverted p-gutter-md">
+                <svg viewBox="0 0 480 180" class="w-full h-auto block" role="img" aria-label="Composición geométrica abstracta de afiche suizo">
+                  <rect x="0" y="0" width="480" height="180" fill="#0D0D0D"></rect>
+                  <circle cx="96" cy="90" r="68" fill="#EDE8DC"></circle>
+                  <rect x="96" y="22" width="68" height="136" fill="#0D0D0D"></rect>
+                  <rect x="196" y="22" width="104" height="104" fill="#FF3B1F"></rect>
+                  <line x1="196" y1="146" x2="452" y2="146" stroke="#EDE8DC" stroke-width="2"></line>
+                  <line x1="340" y1="22" x2="340" y2="158" stroke="#EDE8DC" stroke-width="1"></line>
+                  <line x1="396" y1="22" x2="396" y2="158" stroke="#EDE8DC" stroke-width="1"></line>
+                  <line x1="452" y1="22" x2="452" y2="158" stroke="#EDE8DC" stroke-width="1"></line>
+                  <rect x="335" y="70" width="10" height="10" fill="#FF3B1F"></rect>
+                </svg>
+                <div class="flex items-center justify-between pt-gutter-sm border-t border-muted-inverted mt-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-inverted">FIG. 00 — ESTUDIO DE ARCHIVO</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-muted-inverted tabular-nums">2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Marquesina Continua con Acento Bermellón -->
+        <div class="w-full bg-accent text-on-accent border-t border-outline overflow-hidden py-gutter-sm">
+          <div class="animate-atlas-marquee">
+            <div class="flex items-center gap-gutter-xl pr-gutter-xl whitespace-nowrap">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase font-medium">ESTUDIO ATLAS — IDENTIDADES DE MARCA</span>
+              <span aria-hidden="true" class="font-label text-label-lg">+</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase font-medium">SITIOS WEB Y ARCHIVOS CULTURALES</span>
+              <span aria-hidden="true" class="font-label text-label-lg">+</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase font-medium">MOVIMIENTO CINÉTICO Y EXHIBICIONES</span>
+              <span aria-hidden="true" class="font-label text-label-lg">+</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase font-medium">SISTEMAS EDITORIALES SUIZOS</span>
+              <span aria-hidden="true" class="font-label text-label-lg">+</span>
+            </div>
+            <div class="flex items-center gap-gutter-xl pr-gutter-xl whitespace-nowrap" aria-hidden="true">
+              <span class="font-label text-label-lg uppercase font-medium">ESTUDIO ATLAS — IDENTIDADES DE MARCA</span>
+              <span class="font-label text-label-lg">+</span>
+              <span class="font-label text-label-lg uppercase font-medium">SITIOS WEB Y ARCHIVOS CULTURALES</span>
+              <span class="font-label text-label-lg">+</span>
+              <span class="font-label text-label-lg uppercase font-medium">MOVIMIENTO CINÉTICO Y EXHIBICIONES</span>
+              <span class="font-label text-label-lg">+</span>
+              <span class="font-label text-label-lg uppercase font-medium">SISTEMAS EDITORIALES SUIZOS</span>
+              <span class="font-label text-label-lg">+</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: ÍNDICE DE TRABAJOS -->
+      <section id="work" class="relative px-page-margin py-section border-b border-outline">
+        <span aria-hidden="true" class="absolute top-3 left-6 font-label text-label-sm text-on-surface select-none">+</span>
+        <span aria-hidden="true" class="absolute top-3 right-6 font-label text-label-sm text-on-surface select-none">+</span>
+
+        <div class="grid grid-cols-12 gap-gutter-md mb-gutter-xl">
+          <div class="col-span-12 md:col-span-6">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">(01) TRABAJOS SELECCIONADOS</span>
+          </div>
+          <div class="col-span-12 md:col-span-6 md:text-right">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-muted">ÍNDICE 2023—2026 [06 PROYECTOS]</span>
+          </div>
+        </div>
+
+        <!-- Tabla de 6 Filas -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full border-t border-outline">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-outline">
+                <th scope="col" class="py-gutter-sm pr-gutter-md font-label text-label-sm uppercase text-muted w-16">
+                  <span data-design-text-token="label-sm">N.º</span>
+                </th>
+                <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-sm uppercase text-muted">
+                  <span data-design-text-token="label-sm">PROYECTO / INSTITUCIÓN</span>
+                </th>
+                <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-sm uppercase text-muted hidden sm:table-cell">
+                  <span data-design-text-token="label-sm">CATEGORÍA</span>
+                </th>
+                <th scope="col" class="py-gutter-sm pl-gutter-md text-right font-label text-label-sm uppercase text-muted w-24">
+                  <span data-design-text-token="label-sm">AÑO</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-outline transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-on-accent cursor-pointer">
+                <td class="py-gutter-lg pr-gutter-md font-label text-label-md tabular-nums">
+                  <span data-design-text-token="label-md">01</span>
+                </td>
+                <td class="py-gutter-lg px-gutter-md font-display text-headline-lg-mobile md:text-headline-lg uppercase">
+                  <span data-design-text-token="headline-lg">KUNSTHALLE ZÜRICH</span>
+                </td>
+                <td class="py-gutter-lg px-gutter-md font-label text-label-md uppercase hidden sm:table-cell">
+                  <span data-design-text-token="label-md">IDENTIDAD / ARCHIVO DIGITAL</span>
+                </td>
+                <td class="py-gutter-lg pl-gutter-md text-right font-label text-label-md tabular-nums">
+                  <span data-design-text-token="label-md">2026</span>
+                </td>
+              </tr>
+              <tr class="border-b border-outline transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-on-accent cursor-pointer">
+                <td class="py-gutter-lg pr-gutter-md font-label text-label-md tabular-nums">
+                  <span data-design-text-token="label-md">02</span>
+                </td>
+                <td class="py-gutter-lg px-gutter-md font-display text-headline-lg-mobile md:text-headline-lg uppercase">
+                  <span data-design-text-token="headline-lg">BIENAL DE ARQUITECTURA DE VENECIA</span>
+                </td>
+                <td class="py-gutter-lg px-gutter-md font-label text-label-md uppercase hidden sm:table-cell">
+                  <span data-design-text-token="label-md">SISTEMA EXPOSITIVO / MOVIMIENTO</span>
+                </td>
+                <td class="py-gutter-lg pl-gutter-md text-right font-label text-label-md tabular-nums">
+                  <span data-design-text-token="label-md">2025</span>
+                </td>
+              </tr>
+              <tr class="border-b border-outline transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-on-accent cursor-pointer">
+                <td class="py-gutter-lg pr-gutter-md font-label text-label-md tabular-nums">
+                  <span data-design-text-token="label-md">03</span>
+                </td>
+                <td class="py-gutter-lg px-gutter-md font-display text-headline-lg-mobile md:text-headline-lg uppercase">
+                  <span data-design-text-token="headline-lg">EDITION PATRICK FREY</span>
+                </td>
+                <td class="py-gutter-lg px-gutter-md font-label text-label-md uppercase hidden sm:table-cell">
+                  <span data-design-text-token="label-md">PLATAFORMA EDITORIAL / TIPOGRAFÍA</span>
+                </td>
+                <td class="py-gutter-lg pl-gutter-md text-right font-label text-label-md tabular-nums">
+                  <span data-design-text-token="label-md">2025</span>
+                </td>
+              </tr>
+              <tr class="border-b border-outline transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-on-accent cursor-pointer">
+                <td class="py-gutter-lg pr-gutter-md font-label text-label-md tabular-nums">
+                  <span data-design-text-token="label-md">04</span>
+                </td>
+                <td class="py-gutter-lg px-gutter-md font-display text-headline-lg-mobile md:text-headline-lg uppercase">
+                  <span data-design-text-token="headline-lg">SCHAUBÜHNE BERLIN</span>
+                </td>
+                <td class="py-gutter-lg px-gutter-md font-label text-label-md uppercase hidden sm:table-cell">
+                  <span data-design-text-token="label-md">IDENTIDAD DE TEMPORADA / TIPO CINÉTICO</span>
+                </td>
+                <td class="py-gutter-lg pl-gutter-md text-right font-label text-label-md tabular-nums">
+                  <span data-design-text-token="label-md">2024</span>
+                </td>
+              </tr>
+              <tr class="border-b border-outline transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-on-accent cursor-pointer">
+                <td class="py-gutter-lg pr-gutter-md font-label text-label-md tabular-nums">
+                  <span data-design-text-token="label-md">05</span>
+                </td>
+                <td class="py-gutter-lg px-gutter-md font-display text-headline-lg-mobile md:text-headline-lg uppercase">
+                  <span data-design-text-token="headline-lg">BAUHAUS ARCHIV DESSAU</span>
+                </td>
+                <td class="py-gutter-lg px-gutter-md font-label text-label-md uppercase hidden sm:table-cell">
+                  <span data-design-text-token="label-md">SEÑALÉTICA / EXPERIENCIA WEB</span>
+                </td>
+                <td class="py-gutter-lg pl-gutter-md text-right font-label text-label-md tabular-nums">
+                  <span data-design-text-token="label-md">2024</span>
+                </td>
+              </tr>
+              <tr class="border-b border-outline transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-on-accent cursor-pointer">
+                <td class="py-gutter-lg pr-gutter-md font-label text-label-md tabular-nums">
+                  <span data-design-text-token="label-md">06</span>
+                </td>
+                <td class="py-gutter-lg px-gutter-md font-display text-headline-lg-mobile md:text-headline-lg uppercase">
+                  <span data-design-text-token="headline-lg">SÓNAR+D BARCELONA</span>
+                </td>
+                <td class="py-gutter-lg px-gutter-md font-label text-label-md uppercase hidden sm:table-cell">
+                  <span data-design-text-token="label-md">IDENTIDAD DE FESTIVAL / TRANSMISIÓN</span>
+                </td>
+                <td class="py-gutter-lg pl-gutter-md text-right font-label text-label-md tabular-nums">
+                  <span data-design-text-token="label-md">2023</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: MANIFIESTO -->
+      <section id="manifesto" class="relative px-page-margin py-section border-b border-outline">
+        <span aria-hidden="true" class="absolute top-3 left-6 font-label text-label-sm text-on-surface select-none">+</span>
+        <span aria-hidden="true" class="absolute top-3 right-6 font-label text-label-sm text-on-surface select-none">+</span>
+
+        <div class="grid grid-cols-12 gap-gutter-lg items-start">
+          <div class="col-span-12 md:col-span-3 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">(02) MANIFIESTO</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-muted">POSTURA EDITORIAL</span>
+            <!-- Bloque Geométrico de Registro -->
+            <div class="mt-gutter-lg hidden md:block border border-outline p-gutter-md bg-surface w-40">
+              <svg viewBox="0 0 120 120" class="w-full h-auto block" role="img" aria-label="Diagrama geométrico de grilla">
+                <rect x="0" y="0" width="120" height="120" fill="none" stroke="#0D0D0D" stroke-width="1"></rect>
+                <line x1="0" y1="60" x2="120" y2="60" stroke="#0D0D0D" stroke-width="1"></line>
+                <line x1="60" y1="0" x2="60" y2="120" stroke="#0D0D0D" stroke-width="1"></line>
+                <circle cx="60" cy="60" r="36" fill="none" stroke="#0D0D0D" stroke-width="1.5"></circle>
+                <rect x="54" y="54" width="12" height="12" fill="#FF3B1F"></rect>
+              </svg>
+            </div>
+          </div>
+
+          <div class="col-span-12 md:col-span-9">
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg-mobile md:text-body-lg text-on-surface text-pretty">
+              La cultura merece una infraestructura que perdure más allá de las tendencias pasajeras. En ATLAS rechazamos el ruido decorativo en favor de la <span class="bg-accent text-on-accent px-gutter-xs font-medium">claridad estructural</span>, construyendo identidades tipográficas vivas, archivos web sólidos y <span class="bg-accent text-on-accent px-gutter-xs font-medium">lenguajes visuales cinéticos</span> que honran el rigor de la obra que representan.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4: SERVICIOS -->
+      <section id="services" class="relative px-page-margin py-section border-b border-outline">
+        <span aria-hidden="true" class="absolute top-3 left-6 font-label text-label-sm text-on-surface select-none">+</span>
+        <span aria-hidden="true" class="absolute top-3 right-6 font-label text-label-sm text-on-surface select-none">+</span>
+
+        <div class="grid grid-cols-12 gap-gutter-md mb-gutter-xl">
+          <div class="col-span-12 md:col-span-6">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">(03) SERVICIOS</span>
+          </div>
+          <div class="col-span-12 md:col-span-6 md:text-right">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-muted">CAPACIDADES PRINCIPALES</span>
+          </div>
+        </div>
+
+        <!-- 4 Celdas en Grilla -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-outline">
+          <div class="border-r border-b border-outline p-gutter-lg bg-surface flex flex-col justify-between gap-gutter-xl">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface tabular-nums">01</span>
+              <span aria-hidden="true" class="w-2 h-2 bg-accent inline-block"></span>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">IDENTIDAD DE MARCA</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted">
+                Marcas institucionales, jerarquías tipográficas a medida, gráfica de exhibiciones y manuales integrales de diseño.
+              </p>
+            </div>
+          </div>
+
+          <div class="border-r border-b border-outline p-gutter-lg bg-surface flex flex-col justify-between gap-gutter-xl">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface tabular-nums">02</span>
+              <span aria-hidden="true" class="w-2 h-2 bg-outline inline-block"></span>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">ARCHIVOS DIGITALES</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted">
+                Sitios web editoriales, catálogos razonados navegables, flujos de boletería y sistemas de publicación estática de alta velocidad.
+              </p>
+            </div>
+          </div>
+
+          <div class="border-r border-b border-outline p-gutter-lg bg-surface flex flex-col justify-between gap-gutter-xl">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface tabular-nums">03</span>
+              <span aria-hidden="true" class="w-2 h-2 bg-outline inline-block"></span>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">SISTEMAS DE MOVIMIENTO</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted">
+                Tipografía cinética, secuencias de títulos para festivales, proyecciones escénicas y kits de movimiento programático.
+              </p>
+            </div>
+          </div>
+
+          <div class="border-r border-b border-outline p-gutter-lg bg-surface flex flex-col justify-between gap-gutter-xl">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface tabular-nums">04</span>
+              <span aria-hidden="true" class="w-2 h-2 bg-outline inline-block"></span>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">DIRECCIÓN DE ARTE</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted">
+                Producción de monografías impresas, señalética espacial, dirección de campañas culturales y colaboración curatorial.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 5: MÉTRICAS (Fondo Negro Invertido) -->
+      <section class="relative bg-surface-inverted text-on-surface-inverted px-page-margin py-gutter-xl border-b border-outline">
+        <span aria-hidden="true" class="absolute top-3 left-6 font-label text-label-sm text-on-surface-inverted select-none">+</span>
+        <span aria-hidden="true" class="absolute top-3 right-6 font-label text-label-sm text-on-surface-inverted select-none">+</span>
+
+        <div class="grid grid-cols-12 gap-gutter-md mb-gutter-lg">
+          <div class="col-span-12 md:col-span-6">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-inverted">(04) MÉTRICAS DEL ESTUDIO</span>
+          </div>
+          <div class="col-span-12 md:col-span-6 md:text-right">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-muted-inverted">PRODUCCIÓN VERIFICADA 2019—2026</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-muted-inverted">
+          <div class="py-gutter-lg pr-gutter-lg border-b lg:border-b-0 lg:border-r border-muted-inverted flex flex-col gap-gutter-sm">
+            <span data-design-text-token="display-stat" class="font-display text-display-stat-mobile md:text-display-stat text-on-surface-inverted tabular-nums">48+</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-muted-inverted">INSTITUCIONES CULTURALES</span>
+          </div>
+          <div class="py-gutter-lg px-0 lg:px-gutter-lg border-b lg:border-b-0 lg:border-r border-muted-inverted flex flex-col gap-gutter-sm">
+            <span data-design-text-token="display-stat" class="font-display text-display-stat-mobile md:text-display-stat text-accent tabular-nums">14</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-muted-inverted">PREMIOS SUIZOS Y TDC</span>
+          </div>
+          <div class="py-gutter-lg px-0 lg:px-gutter-lg border-b sm:border-b-0 lg:border-r border-muted-inverted flex flex-col gap-gutter-sm">
+            <span data-design-text-token="display-stat" class="font-display text-display-stat-mobile md:text-display-stat text-on-surface-inverted tabular-nums">07</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-muted-inverted">AÑOS INDEPENDIENTES</span>
+          </div>
+          <div class="py-gutter-lg pl-0 lg:pl-gutter-lg flex flex-col gap-gutter-sm">
+            <span data-design-text-token="display-stat" class="font-display text-display-stat-mobile md:text-display-stat text-on-surface-inverted tabular-nums">03</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-muted-inverted">DISCIPLINAS, UN ESTUDIO</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 6: PROCESO (3 Pasos en Línea de Tiempo Horizontal) -->
+      <section id="process" class="relative px-page-margin py-section border-b border-outline">
+        <span aria-hidden="true" class="absolute top-3 left-6 font-label text-label-sm text-on-surface select-none">+</span>
+        <span aria-hidden="true" class="absolute top-3 right-6 font-label text-label-sm text-on-surface select-none">+</span>
+
+        <div class="grid grid-cols-12 gap-gutter-md mb-gutter-xl">
+          <div class="col-span-12 md:col-span-6">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">(05) PROCESO</span>
+          </div>
+          <div class="col-span-12 md:col-span-6 md:text-right">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-muted">METODOLOGÍA EN TRES FASES</span>
+          </div>
+        </div>
+
+        <!-- Línea de Tiempo Horizontal -->
+        <div class="relative pt-gutter-md">
+          <div aria-hidden="true" class="hidden md:block absolute top-6 left-0 right-0 h-px bg-outline"></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+            <div class="relative flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm bg-surface w-fit pr-gutter-md">
+                <span class="w-3 h-3 bg-accent border border-outline inline-block" aria-hidden="true"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface tabular-nums">FASE 01</span>
+              </div>
+              <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface">INVESTIGACIÓN Y ARCHIVO</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted">
+                Inmersión curatorial, auditorías institucionales y mapeo estructural para definir un posicionamiento cultural preciso.
+              </p>
+            </div>
+
+            <div class="relative flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm bg-surface w-fit pr-gutter-md">
+                <span class="w-3 h-3 bg-primary border border-outline inline-block" aria-hidden="true"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface tabular-nums">FASE 02</span>
+              </div>
+              <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface">SISTEMA Y FORMA</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted">
+                Arquitectura de grilla, reglas tipográficas y prototipos interactivos validados en impreso, escritorio y pantallas de sala.
+              </p>
+            </div>
+
+            <div class="relative flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm bg-surface w-fit pr-gutter-md">
+                <span class="w-3 h-3 bg-primary border border-outline inline-block" aria-hidden="true"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface tabular-nums">FASE 03</span>
+              </div>
+              <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface">CÓDIGO Y MOVIMIENTO</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted">
+                Ingeniería de producción, kits de movimiento cinético y documentación a largo plazo para equipos curatoriales.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 7: CONTACTO -->
+      <section id="contact" class="relative px-page-margin py-section border-b border-outline">
+        <span aria-hidden="true" class="absolute top-3 left-6 font-label text-label-sm text-on-surface select-none">+</span>
+        <span aria-hidden="true" class="absolute top-3 right-6 font-label text-label-sm text-on-surface select-none">+</span>
+
+        <div class="grid grid-cols-12 gap-gutter-md mb-gutter-lg">
+          <div class="col-span-12">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">(06) NUEVOS ENCARGOS</span>
+          </div>
+        </div>
+
+        <!-- Correo Gigante como Titular -->
+        <div class="pb-gutter-xl border-b border-outline">
+          <a href="mailto:hola@atlas-estudio.com" data-design-text-token="display-lg" class="block font-display text-display-md-mobile md:text-display-lg uppercase text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change break-all">
+            HOLA@ATLAS-ESTUDIO.COM
+          </a>
+        </div>
+
+        <!-- Formulario Mínimo -->
+        <div class="grid grid-cols-12 gap-gutter-xl pt-gutter-xl">
+          <div class="col-span-12 md:col-span-5 flex flex-col gap-gutter-md">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface max-w-md">
+              Para identidades de museos, plataformas web culturales o encargos de movimiento para exhibiciones, escriba directamente o deje su consulta aquí debajo.
+            </p>
+            <div class="flex flex-col gap-gutter-xs pt-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-muted">ESTUDIO PALERMO — HONDURAS 4882, BUENOS AIRES</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-muted">ESTUDIO SAN TELMO — DEFENSA 742, BUENOS AIRES</span>
+            </div>
+          </div>
+
+          <div class="col-span-12 md:col-span-7">
+            <form id="atlas-contact-form" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">NOMBRE / INSTITUCIÓN</span>
+                <input type="text" required placeholder="Fundación Proa" class="w-full px-gutter-md py-gutter-md bg-surface text-on-surface placeholder:text-muted border border-outline rounded-none font-body text-body-md focus:border-accent focus:ring-0 focus:outline-none">
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">CORREO ELECTRÓNICO</span>
+                <div class="relative flex items-center border border-outline bg-surface focus-within:border-accent">
+                  <span aria-hidden="true" class="pl-gutter-md text-on-surface">
+                    <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <rect x="1.5" y="3" width="13" height="10"></rect>
+                      <path d="M1.5 3.5L8 9L14.5 3.5"></path>
+                    </svg>
+                  </span>
+                  <input type="email" required placeholder="curaduria@institucion.org.ar" inputmode="email" class="w-full px-gutter-md py-gutter-md bg-transparent text-on-surface placeholder:text-muted border-0 rounded-none font-body text-body-md focus:ring-0 focus:outline-none">
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs w-full md:col-span-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">RESUMEN DEL PROYECTO / PLAZOS</span>
+                <textarea rows="3" required placeholder="Identidad de exhibición, archivo digital y dirección de movimiento para otoño de 2026..." class="w-full px-gutter-md py-gutter-md bg-surface text-on-surface placeholder:text-muted border border-outline rounded-none font-body text-body-md focus:border-accent focus:ring-0 focus:outline-none resize-none"></textarea>
+              </label>
+
+              <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-primary text-on-primary border border-outline rounded-none font-label text-label-lg uppercase tracking-widest transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-on-accent hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <span data-design-text-token="label-lg">ENVIAR CONSULTA</span>
+                </button>
+                <span id="form-status" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-muted">RESPUESTA DENTRO DE LAS 48 HORAS</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SECCIÓN 8: PIE DE PÁGINA -->
+    <footer class="relative z-10 px-page-margin py-gutter-xl bg-surface text-on-surface">
+      <div class="grid grid-cols-12 gap-gutter-md items-center">
+        <div class="col-span-12 md:col-span-4 flex flex-wrap items-center gap-gutter-lg">
+          <a href="#work" class="font-label text-label-sm uppercase text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">INSTAGRAM</span>
+          </a>
+          <a href="#work" class="font-label text-label-sm uppercase text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">ARE.NA</span>
+          </a>
+          <a href="#work" class="font-label text-label-sm uppercase text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">GITHUB</span>
+          </a>
+          <a href="#contact" class="font-label text-label-sm uppercase text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">AVISO LEGAL</span>
+          </a>
+        </div>
+
+        <div class="col-span-12 md:col-span-4 md:text-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-muted tabular-nums">34.6037° S, 58.3816° O — BUENOS AIRES, ARGENTINA</span>
+        </div>
+
+        <div class="col-span-12 md:col-span-4 md:text-right">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-muted">© 2026 ESTUDIO ATLAS</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('atlas-contact-form');
+      var status = document.getElementById('form-status');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          status.textContent = 'CONSULTA REGISTRADA — RESPONDEREMOS DENTRO DE LAS 48 HORAS';
+          status.classList.remove('text-muted');
+          status.classList.add('bg-accent', 'text-on-accent', 'px-gutter-xs');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
