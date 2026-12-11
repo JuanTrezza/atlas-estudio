@@ -1,8 +1,8 @@
-name: Deploy a GitHub Pages
+name: CI y deploy a GitHub Pages
 
 on:
   push:
-    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -10,12 +10,52 @@ permissions:
   pages: write
   id-token: write
 
+# Un grupo por rama: una corrida nueva cancela la anterior de la misma rama,
+# pero un PR o una rama de prueba nunca cancela el deploy de main.
 concurrency:
-  group: pages
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  # En cada push y pull request: tipos, build y tests e2e (Playwright + axe).
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Tipos (tsc)
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npm run build
+
+      - name: Instalar Chromium de Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Tests e2e
+        run: npm run test:e2e
+
+      - name: Subir reporte y trazas si fallan los tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # Solo en main (no en PRs): build del sitio, que corre después de los tests.
   build:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,7 +74,8 @@ jobs:
           path: dist
 
   deploy:
-    needs: build
+    needs: [test, build]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

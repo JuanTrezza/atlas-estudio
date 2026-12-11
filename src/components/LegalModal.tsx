@@ -13,31 +13,31 @@ const CHANNEL_CONTENT: Record<
   { kicker: string; title: string; body: string[]; meta: string }
 > = {
   instagram: {
-    kicker: 'CANAL EDITORIAL / @ATLAS.ESTUDIO',
+    kicker: 'CANAL EDITORIAL / @ATLAS_ESTUDIO (EJEMPLO)',
     title: 'ARCHIVO VISUAL EN INSTAGRAM',
     body: [
       'Publicamos pruebas de imprenta, estudios tipográficos semanales, despliegues de señalética en sala y registros de proceso desde nuestros estudios en Palermo y San Telmo.',
-      'Handle oficial: @atlas.estudio — Actualizaciones quincenales de proyectos en curso y colofones de producción.',
+      'Usuario de ejemplo: @atlas_estudio (ejemplo) — Actualizaciones quincenales de proyectos en curso y colofones de producción.',
     ],
-    meta: 'INSTAGRAM.COM/ATLAS.ESTUDIO',
+    meta: 'INSTAGRAM — @ATLAS_ESTUDIO (EJEMPLO)',
   },
   arena: {
-    kicker: 'INVESTIGACIÓN / ARE.NA/ESTUDIO-ATLAS',
+    kicker: 'INVESTIGACIÓN / @ATLAS_ESTUDIO (EJEMPLO)',
     title: 'CUADERNOS DE REFERENCIA EN ARE.NA',
     body: [
       'Índice abierto de arquitectura modular, tipografía suiza latinoamericana, sistemas de archivo museográfico e interfaces de baja latencia.',
       'Actualmente mantenemos 18 bloques temáticos curados para equipos editoriales e instituciones culturales.',
     ],
-    meta: 'ARE.NA/ESTUDIO-ATLAS',
+    meta: 'ARE.NA — @ATLAS_ESTUDIO (EJEMPLO)',
   },
   github: {
-    kicker: 'CÓDIGO ABIERTO / GITHUB.COM/ATLAS-ESTUDIO',
+    kicker: 'CÓDIGO ABIERTO / @ATLAS_ESTUDIO (EJEMPLO)',
     title: 'SISTEMAS Y HERRAMIENTAS WEB',
     body: [
       'Repositorios de utilidades tipográficas, lectores de catálogos razonados estáticos y módulos de tipografía cinética en WebGL y Canvas.',
       'Todo nuestro software cultural se entrega documentado y libre de dependencias opacas para equipos curatoriales.',
     ],
-    meta: 'GITHUB.COM/ATLAS-ESTUDIO',
+    meta: 'GITHUB — @ATLAS_ESTUDIO (EJEMPLO)',
   },
   legal: {
     kicker: 'DOCUMENTACIÓN INSTITUCIONAL',
@@ -82,7 +82,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ channel, onClose }) => {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between pb-gutter-md border-b border-outline">
-          <span className="font-label text-[12px] tracking-[0.1em] uppercase text-accent font-medium">
+          <span className="font-label text-[12px] tracking-[0.1em] uppercase text-accent-ink font-medium">
             {content.kicker}
           </span>
           <button

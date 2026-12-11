@@ -42,7 +42,16 @@ export const RouteTransition: React.FC<RouteTransitionProps> = ({ children }) =>
   // 1) Cambió la URL: cubrir, esperar el chunk (con tope) e intercambiar.
   useEffect(() => {
     const current = shownRef.current;
-    if (location.key === current.key) return;
+    // Con la URL editada a mano el history.state es null y la key es siempre "default":
+    // por eso se compara también la ruta completa, no solo la key.
+    if (
+      location.key === current.key &&
+      location.pathname === current.pathname &&
+      location.search === current.search &&
+      location.hash === current.hash
+    ) {
+      return;
+    }
 
     const panel = panelRef.current;
     if (location.pathname === current.pathname || reduced || !panel) {

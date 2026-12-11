@@ -203,6 +203,8 @@ export const AbstractPlate: React.FC<AbstractPlateProps> = ({
           <span className="font-label text-[12px] tracking-[0.12em] uppercase text-on-surface-inverted truncate">
             {label}
           </span>
+          {/* Espacio para que el texto visible (código + año) coincida con el nombre accesible del botón; en flex no se renderiza. */}
+          {" "}
           {year && (
             <span className="font-label text-[12px] tracking-[0.12em] uppercase text-muted-inverted tabular-nums shrink-0">
               {year}

@@ -105,7 +105,7 @@ export const EstudioPage: React.FC = () => {
               >
                 <div className="flex flex-col gap-gutter-md">
                   <div className="flex items-center justify-between font-label text-label-sm uppercase text-muted">
-                    <span className="text-accent font-medium">{member.code}</span>
+                    <span className="text-accent-ink font-medium">{member.code}</span>
                     <span className="tabular-nums">{member.since}</span>
                   </div>
 
@@ -155,7 +155,7 @@ export const EstudioPage: React.FC = () => {
               key={loc.name}
               className="border-r border-b border-outline p-gutter-xl bg-surface flex flex-col gap-gutter-md"
             >
-              <span className="font-label text-label-sm uppercase text-accent font-medium">
+              <span className="font-label text-label-sm uppercase text-accent-ink font-medium">
                 {loc.focus}
               </span>
               <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
@@ -207,7 +207,7 @@ export const EstudioPage: React.FC = () => {
             <tbody>
               {AWARDS.map((award) => (
                 <tr key={`${award.year}-${award.title}`} className="border-b border-outline-subtle">
-                  <td className="py-gutter-md pr-gutter-md font-label text-label-md tabular-nums text-accent font-medium">
+                  <td className="py-gutter-md pr-gutter-md font-label text-label-md tabular-nums text-accent-ink font-medium">
                     {award.year}
                   </td>
                   <td className="py-gutter-md px-gutter-md font-headline text-[18px] uppercase text-on-surface">

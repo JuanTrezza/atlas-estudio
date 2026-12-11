@@ -75,7 +75,7 @@ export const HeroSection: React.FC = () => {
             <button
               type="button"
               onClick={cyclePlate}
-              aria-label={`Alternar lámina geométrica (${currentPlate.code})`}
+              aria-label={`${currentPlate.code} ${currentPlate.year} — alternar lámina geométrica`}
               className="group w-full text-left cursor-pointer transition-opacity duration-state-change"
             >
               <AbstractPlate

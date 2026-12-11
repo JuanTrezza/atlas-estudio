@@ -97,10 +97,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       {/* Giant Email Headline */}
       <div className="pb-gutter-xl border-b border-outline">
         <a
-          href="mailto:hola@atlas-estudio.com"
+          href="mailto:hola@atlas-estudio.example"
           className="block atlas-display-lg uppercase text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change break-all"
         >
-          HOLA@ATLAS-ESTUDIO.COM
+          HOLA@ATLAS-ESTUDIO.EXAMPLE
         </a>
       </div>
 
@@ -148,7 +148,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 }`}
               />
               {errors.institution && (
-                <span id="error-institution" className="font-label text-[11px] uppercase text-accent">
+                <span id="error-institution" className="font-label text-[11px] uppercase text-accent-ink">
                   {errors.institution}
                 </span>
               )}
@@ -177,13 +177,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     setEmail(e.target.value);
                     if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
                   }}
-                  placeholder="curaduria@institucion.org.ar"
+                  placeholder="curaduria@institucion.example"
                   inputMode="email"
                   className="w-full min-w-0 px-gutter-md py-gutter-md bg-transparent text-on-surface placeholder:text-muted border-0 rounded-none font-body text-body-md focus:ring-0 focus:outline-none"
                 />
               </div>
               {errors.email && (
-                <span id="error-email" className="font-label text-[11px] uppercase text-accent">
+                <span id="error-email" className="font-label text-[11px] uppercase text-accent-ink">
                   {errors.email}
                 </span>
               )}
@@ -240,7 +240,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 }`}
               />
               {errors.summary && (
-                <span id="error-summary" className="font-label text-[11px] uppercase text-accent">
+                <span id="error-summary" className="font-label text-[11px] uppercase text-accent-ink">
                   {errors.summary}
                 </span>
               )}

@@ -117,7 +117,6 @@ export const WorksSection: React.FC = () => {
                   key={project.id}
                   tabIndex={0}
                   role="link"
-                  aria-label={`Ver ficha del proyecto ${project.title}, ${project.year}`}
                   onClick={() => navigate(`/trabajos/${project.slug}`)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {

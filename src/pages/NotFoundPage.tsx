@@ -23,7 +23,7 @@ export const NotFoundPage: React.FC = () => {
 
       <div className="grid grid-cols-12 gap-gutter-md pb-gutter-lg border-b border-outline mb-gutter-xl">
         <div className="col-span-6">
-          <span className="font-label text-label-md uppercase text-accent font-medium">
+          <span className="font-label text-label-md uppercase text-accent-ink font-medium">
             ERROR 404
           </span>
         </div>

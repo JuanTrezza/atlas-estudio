@@ -111,7 +111,7 @@ export const TrabajosPage: React.FC = () => {
                 <div className="flex flex-col gap-gutter-md">
                   <div className="flex items-center justify-between gap-gutter-md">
                     <div className="flex items-center gap-gutter-sm font-label text-label-sm uppercase text-muted">
-                      <span className="text-accent font-medium tabular-nums">
+                      <span className="text-accent-ink font-medium tabular-nums">
                         {project.number}
                       </span>
                       <span aria-hidden="true">·</span>

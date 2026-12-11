@@ -18,7 +18,7 @@ export const JournalArticlePage: React.FC = () => {
     return (
       <section className="px-gutter-md md:px-page-margin py-section border-b border-outline">
         <div className="max-w-2xl flex flex-col gap-gutter-lg">
-          <span className="font-label text-label-md uppercase text-accent">
+          <span className="font-label text-label-md uppercase text-accent-ink">
             ARTÍCULO NO ENCONTRADO
           </span>
           <h1 data-anim="lines" className="atlas-display-lg uppercase text-on-surface">
@@ -72,7 +72,7 @@ export const JournalArticlePage: React.FC = () => {
           </Link>
 
           <div className="flex flex-wrap items-center gap-gutter-sm font-label text-label-sm uppercase text-muted">
-            <span className="text-accent font-medium">{article.issue}</span>
+            <span className="text-accent-ink font-medium">{article.issue}</span>
             <span aria-hidden="true">·</span>
             <span>{article.category}</span>
             <span aria-hidden="true">·</span>

@@ -107,7 +107,7 @@ export const Header: React.FC = () => {
                 className={({ isActive }) =>
                   `font-label text-label-md uppercase whitespace-nowrap shrink-0 pb-0.5 transition-colors duration-state-change ease-state-change ${
                     isActive
-                      ? 'text-accent border-b-2 border-accent'
+                      ? 'text-accent-ink border-b-2 border-accent'
                       : 'text-on-surface hover:text-accent border-b-2 border-transparent'
                   }`
                 }
@@ -233,7 +233,7 @@ export const Header: React.FC = () => {
           {/* Studio Footer Metadata */}
           <div data-menu-meta="" className="pt-gutter-md border-t border-muted-inverted flex flex-col gap-gutter-xs">
             <span className="font-label text-label-sm uppercase text-on-surface-inverted">
-              HOLA@ATLAS-ESTUDIO.COM
+              HOLA@ATLAS-ESTUDIO.EXAMPLE
             </span>
             <span className="font-label text-label-sm uppercase text-muted-inverted tabular-nums">
               34.6037° S, 58.3816° O — BUENOS AIRES, ARGENTINA

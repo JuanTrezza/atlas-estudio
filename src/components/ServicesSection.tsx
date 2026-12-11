@@ -83,9 +83,9 @@ export const ServicesSection: React.FC = () => {
                 </div>
 
                 <div className="flex flex-col gap-gutter-sm">
-                  <h3 className="font-headline text-headline-md uppercase">
+                  <h2 className="font-headline text-headline-md uppercase">
                     {service.title}
-                  </h3>
+                  </h2>
                   <p
                     className={`font-body text-body-md ${
                       isSelected ? 'text-muted-inverted' : 'text-muted'
@@ -110,7 +110,7 @@ export const ServicesSection: React.FC = () => {
             <ul className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md font-body text-[15px] text-on-surface">
               {selectedService.deliverables.map((item) => (
                 <li key={item} className="flex items-start gap-gutter-sm">
-                  <span aria-hidden="true" className="text-accent font-label text-label-sm mt-1">
+                  <span aria-hidden="true" className="text-accent-ink font-label text-label-sm mt-1">
                     +
                   </span>
                   <span>{item}</span>

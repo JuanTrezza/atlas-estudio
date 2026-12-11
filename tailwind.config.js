@@ -16,6 +16,8 @@ export default {
         primary: '#0D0D0D',
         'on-primary': '#EDE8DC',
         accent: '#FF3B1F',
+        // Variante oscurecida del acento SOLO para texto chico sobre fondo claro (AA 4.5:1; #FF3B1F da 2.91:1).
+        'accent-ink': '#CC1900',
         'on-accent': '#0D0D0D',
         muted: '#49473E',
         'muted-inverted': '#AFABA0',
@@ -38,7 +40,7 @@ export default {
       fontFamily: {
         display: ['"Anton"', 'sans-serif'],
         headline: ['"Archivo Narrow"', 'sans-serif'],
-        body: ['"DM Sans"', 'sans-serif'],
+        body: ['"DM Sans Variable"', '"DM Sans"', 'sans-serif'],
         label: ['"JetBrains Mono"', 'monospace'],
       },
       fontSize: {

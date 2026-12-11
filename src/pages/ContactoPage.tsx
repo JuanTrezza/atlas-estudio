@@ -84,7 +84,7 @@ export const ContactoPage: React.FC = () => {
               key={loc.name}
               className="border-r border-b border-outline p-gutter-xl bg-surface flex flex-col gap-gutter-sm"
             >
-              <span className="font-label text-label-sm uppercase text-accent font-medium">
+              <span className="font-label text-label-sm uppercase text-accent-ink font-medium">
                 {loc.focus}
               </span>
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface">

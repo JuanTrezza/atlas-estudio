@@ -19,7 +19,7 @@ export const ProjectDetailPage: React.FC = () => {
     return (
       <section className="px-gutter-md md:px-page-margin py-section border-b border-outline">
         <div className="max-w-2xl flex flex-col gap-gutter-lg">
-          <span className="font-label text-label-md uppercase text-accent">
+          <span className="font-label text-label-md uppercase text-accent-ink">
             PROYECTO NO ENCONTRADO
           </span>
           <h1 data-anim="lines" className="atlas-display-lg uppercase text-on-surface">
@@ -72,7 +72,7 @@ export const ProjectDetailPage: React.FC = () => {
           </Link>
 
           <div className="flex items-center gap-gutter-sm font-label text-label-md uppercase text-muted tabular-nums">
-            <span className="text-accent font-medium">PROYECTO {project.number}</span>
+            <span className="text-accent-ink font-medium">PROYECTO {project.number}</span>
             <span aria-hidden="true">·</span>
             <span>{project.city}</span>
             <span aria-hidden="true">·</span>
@@ -128,7 +128,7 @@ export const ProjectDetailPage: React.FC = () => {
           <div className="grid grid-cols-12 gap-x-0 gap-y-gutter-xl md:gap-x-gutter-xl">
             <div className="col-span-12 lg:col-span-7 flex flex-col gap-gutter-xl">
               <div className="flex flex-col gap-gutter-sm">
-                <span className="font-label text-label-md uppercase text-accent">
+                <span className="font-label text-label-md uppercase text-accent-ink">
                   (01) DESAFÍO CURATORIAL
                 </span>
                 <p className="font-body text-body-md text-on-surface leading-[1.7]">
@@ -171,7 +171,7 @@ export const ProjectDetailPage: React.FC = () => {
                       key={item}
                       className="flex items-start gap-gutter-sm font-body text-body-md text-on-surface"
                     >
-                      <span aria-hidden="true" className="text-accent font-label text-label-sm mt-1">
+                      <span aria-hidden="true" className="text-accent-ink font-label text-label-sm mt-1">
                         +
                       </span>
                       <span>{item}</span>

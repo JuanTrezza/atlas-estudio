@@ -111,7 +111,7 @@ export const JournalPage: React.FC = () => {
 
               <div className="col-span-12 lg:col-span-6 flex flex-col gap-gutter-md">
                 <div className="flex flex-wrap items-center gap-gutter-sm font-label text-label-sm uppercase text-muted">
-                  <span className="text-accent font-medium">{featured.issue}</span>
+                  <span className="text-accent-ink font-medium">{featured.issue}</span>
                   <span aria-hidden="true">·</span>
                   <span>{featured.category}</span>
                   <span aria-hidden="true">·</span>
@@ -161,7 +161,7 @@ export const JournalPage: React.FC = () => {
               >
                   <div className="flex flex-col gap-gutter-md">
                     <div className="flex flex-wrap items-center gap-gutter-sm font-label text-label-sm uppercase text-muted">
-                      <span className="text-accent font-medium">{article.issue}</span>
+                      <span className="text-accent-ink font-medium">{article.issue}</span>
                       <span aria-hidden="true">·</span>
                       <span>{article.category}</span>
                       <span aria-hidden="true">·</span>

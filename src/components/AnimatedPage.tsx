@@ -25,7 +25,7 @@ export const PageFallback: React.FC = () => (
     className="px-gutter-md md:px-page-margin py-section min-h-[100svh] flex items-start"
   >
     <span className="font-label text-label-md uppercase text-muted">
-      <span className="text-accent">+</span> CARGANDO ÍNDICE…
+      <span className="text-accent-ink">+</span> CARGANDO ÍNDICE…
     </span>
   </div>
 );

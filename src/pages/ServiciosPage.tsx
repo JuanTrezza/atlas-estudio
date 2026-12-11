@@ -104,7 +104,7 @@ export const ServiciosPage: React.FC = () => {
                           key={item}
                           className="flex items-start gap-gutter-sm font-body text-[15px] text-on-surface"
                         >
-                          <span aria-hidden="true" className="text-accent font-label text-label-sm">
+                          <span aria-hidden="true" className="text-accent-ink font-label text-label-sm">
                             +
                           </span>
                           <span>{item}</span>
