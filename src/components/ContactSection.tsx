@@ -105,8 +105,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       </div>
 
       {/* Minimal Inquiry Form */}
-      <div className="grid grid-cols-12 gap-gutter-xl pt-gutter-xl">
-        <div className="col-span-12 md:col-span-5 flex flex-col gap-gutter-md">
+      <div className="grid grid-cols-12 gap-x-0 gap-y-gutter-xl md:gap-x-gutter-xl pt-gutter-xl">
+        <div className="col-span-12 md:col-span-5 min-w-0 flex flex-col gap-gutter-md">
           <p className="font-body text-body-md text-on-surface max-w-md">
             Para identidades de museos, plataformas web culturales o encargos de movimiento para exhibiciones, escribinos directamente o dejanos tu consulta aquí abajo.
           </p>
@@ -120,14 +120,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           </div>
         </div>
 
-        <div className="col-span-12 md:col-span-7">
+        <div className="col-span-12 md:col-span-7 min-w-0">
           <form
             id="atlas-contact-form"
             onSubmit={handleSubmit}
             noValidate
-            className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"
+            className="grid w-full min-w-0 grid-cols-1 md:grid-cols-2 gap-gutter-md"
           >
-            <div className="flex flex-col gap-gutter-xs w-full">
+            <div className="flex flex-col gap-gutter-xs w-full min-w-0">
               <label htmlFor="contact-institution" className="font-label text-label-md uppercase text-on-surface">
                 NOMBRE / INSTITUCIÓN
               </label>
@@ -154,7 +154,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               )}
             </div>
 
-            <div className="flex flex-col gap-gutter-xs w-full">
+            <div className="flex flex-col gap-gutter-xs w-full min-w-0">
               <label htmlFor="contact-email" className="font-label text-label-md uppercase text-on-surface">
                 CORREO ELECTRÓNICO
               </label>
@@ -179,7 +179,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   }}
                   placeholder="curaduria@institucion.org.ar"
                   inputMode="email"
-                  className="w-full px-gutter-md py-gutter-md bg-transparent text-on-surface placeholder:text-muted border-0 rounded-none font-body text-body-md focus:ring-0 focus:outline-none"
+                  className="w-full min-w-0 px-gutter-md py-gutter-md bg-transparent text-on-surface placeholder:text-muted border-0 rounded-none font-body text-body-md focus:ring-0 focus:outline-none"
                 />
               </div>
               {errors.email && (
@@ -189,11 +189,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               )}
             </div>
 
-            <div className="flex flex-col gap-gutter-xs w-full md:col-span-2">
+            <div className="flex flex-col gap-gutter-xs w-full min-w-0 md:col-span-2">
               <span className="font-label text-label-md uppercase text-on-surface">
                 DISCIPLINA PRINCIPAL
               </span>
-              <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-l border-outline">
+              <div className="grid w-full min-w-0 grid-cols-2 sm:grid-cols-4 border-t border-l border-outline">
                 {[
                   'IDENTIDAD DE MARCA',
                   'ARCHIVO DIGITAL',
@@ -206,7 +206,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       key={item}
                       type="button"
                       onClick={() => setDiscipline(item)}
-                      className={`min-h-[40px] px-gutter-sm py-gutter-sm border-r border-b border-outline font-label text-[11px] tracking-[0.06em] uppercase transition-colors duration-state-change cursor-pointer ${
+                      className={`min-h-[40px] min-w-0 px-gutter-sm py-gutter-sm break-words leading-tight border-r border-b border-outline font-label text-[11px] tracking-[0.06em] uppercase transition-colors duration-state-change cursor-pointer ${
                         active
                           ? 'bg-primary text-on-primary'
                           : 'bg-surface text-on-surface hover:bg-accent hover:text-on-accent'
@@ -219,7 +219,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-col gap-gutter-xs w-full md:col-span-2">
+            <div className="flex flex-col gap-gutter-xs w-full min-w-0 md:col-span-2">
               <label htmlFor="contact-summary" className="font-label text-label-md uppercase text-on-surface">
                 RESUMEN DEL PROYECTO / PLAZOS
               </label>

@@ -138,7 +138,7 @@ export const ServicesSection: React.FC = () => {
       <div className="pt-gutter-lg flex justify-end">
         <Link
           to="/servicios"
-          className="inline-flex items-center gap-gutter-sm font-label text-label-md uppercase text-on-surface hover:text-accent border-b border-outline pb-1 transition-colors duration-state-change whitespace-nowrap"
+          className="inline-flex items-center gap-gutter-sm font-label text-label-md uppercase text-on-surface hover:text-accent border-b border-outline pb-1 transition-colors duration-state-change max-w-full text-left whitespace-normal sm:whitespace-nowrap"
         >
           <span>VER DETALLE DE SERVICIOS Y MODALIDADES</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />

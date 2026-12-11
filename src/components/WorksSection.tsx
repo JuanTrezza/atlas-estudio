@@ -154,7 +154,7 @@ export const WorksSection: React.FC = () => {
       <div className="pt-gutter-lg flex justify-end">
         <Link
           to="/trabajos"
-          className="inline-flex items-center gap-gutter-sm min-h-[40px] px-gutter-md py-gutter-sm border border-outline bg-surface text-on-surface hover:bg-accent hover:text-on-accent font-label text-label-md uppercase tracking-widest transition-colors duration-state-change whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-gutter-sm min-h-[40px] px-gutter-md py-gutter-sm border border-outline bg-surface text-on-surface hover:bg-accent hover:text-on-accent font-label text-label-md uppercase tracking-widest transition-colors duration-state-change max-w-full text-left whitespace-normal sm:whitespace-nowrap sm:shrink-0"
         >
           <span>VER GRILLA COMPLETA DE TRABAJOS</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />

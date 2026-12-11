@@ -97,7 +97,7 @@ export const JournalPage: React.FC = () => {
       {featured && (
         <section className="px-gutter-md md:px-page-margin py-section border-b border-outline">
           <TextReveal>
-            <div className="grid grid-cols-12 gap-gutter-xl items-center">
+            <div className="grid grid-cols-12 gap-x-0 gap-y-gutter-xl md:gap-x-gutter-xl items-center">
               <div className="col-span-12 lg:col-span-6">
                 <Link to={`/journal/${featured.slug}`} className="group block">
                   <AbstractPlate
@@ -190,7 +190,7 @@ export const JournalPage: React.FC = () => {
                     </p>
                   </div>
 
-                <div className="pt-gutter-md border-t border-outline-subtle flex items-center justify-between gap-gutter-md">
+                <div className="pt-gutter-md border-t border-outline-subtle flex flex-wrap items-center justify-between gap-x-gutter-md gap-y-gutter-sm">
                   <span className="font-label text-label-sm uppercase text-muted">
                     {article.author}
                   </span>

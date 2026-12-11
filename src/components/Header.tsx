@@ -68,9 +68,9 @@ export const Header: React.FC = () => {
   return (
     <>
       <header className="sticky top-0 z-30 bg-surface border-b border-outline px-gutter-md md:px-page-margin">
-        <div className="grid grid-cols-12 items-center gap-gutter-md py-gutter-md">
+        <div className="flex items-center justify-between gap-gutter-md md:grid md:grid-cols-12 py-gutter-md">
           {/* Zone 1: Brand Wordmark */}
-          <div className="col-span-6 md:col-span-3 flex items-center">
+          <div className="min-w-0 col-span-6 md:col-span-3 flex items-center">
             <Link
               to="/"
               className="inline-flex items-center gap-gutter-sm text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0"
@@ -118,7 +118,7 @@ export const Header: React.FC = () => {
           </nav>
 
           {/* Zone 3: Primary Action + Mobile Full-Screen Trigger */}
-          <div className="col-span-6 md:col-span-3 flex items-center justify-end gap-gutter-sm">
+          <div className="shrink-0 col-span-6 md:col-span-3 flex items-center justify-end gap-gutter-sm">
             <NavLink
               to="/contacto"
               className={({ isActive }) =>

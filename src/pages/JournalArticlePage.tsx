@@ -104,7 +104,7 @@ export const JournalArticlePage: React.FC = () => {
 
       {/* Essay Body */}
       <section className="px-gutter-md md:px-page-margin py-section border-b border-outline">
-        <div className="grid grid-cols-12 gap-gutter-xl">
+        <div className="grid grid-cols-12 gap-x-0 gap-y-gutter-xl md:gap-x-gutter-xl">
           {/* Author Sidebar */}
           <aside className="col-span-12 lg:col-span-4 flex flex-col gap-gutter-md">
             <div className="border border-outline p-gutter-lg bg-surface flex flex-col gap-gutter-sm">

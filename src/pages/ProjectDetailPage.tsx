@@ -125,7 +125,7 @@ export const ProjectDetailPage: React.FC = () => {
       {/* Challenge, Solution & Deliverables */}
       <section className="px-gutter-md md:px-page-margin py-section border-b border-outline">
         <TextReveal>
-          <div className="grid grid-cols-12 gap-gutter-xl">
+          <div className="grid grid-cols-12 gap-x-0 gap-y-gutter-xl md:gap-x-gutter-xl">
             <div className="col-span-12 lg:col-span-7 flex flex-col gap-gutter-xl">
               <div className="flex flex-col gap-gutter-sm">
                 <span className="font-label text-label-md uppercase text-accent">

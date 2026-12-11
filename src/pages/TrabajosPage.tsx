@@ -151,7 +151,7 @@ export const TrabajosPage: React.FC = () => {
                   </div>
                 </div>
 
-              <div className="pt-gutter-md border-t border-outline-subtle flex items-center justify-between gap-gutter-md">
+              <div className="pt-gutter-md border-t border-outline-subtle flex flex-wrap items-center justify-between gap-x-gutter-md gap-y-gutter-sm">
                 <span className="font-label text-label-sm uppercase text-on-surface tabular-nums">
                   {project.metrics[0]?.value}
                 </span>
