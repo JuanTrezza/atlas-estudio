@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { AbstractPlate } from '../components/AbstractPlate';
 import { TextReveal } from '../components/MotionPrimitives';
+import { useScrollAnimations } from '../hooks/useScrollAnimations';
 import { JOURNAL_ARTICLES, JournalCategory } from '../data/studioData';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 
@@ -25,6 +26,9 @@ export const JournalPage: React.FC = () => {
 
   const featured = articles[0];
   const rest = articles.slice(1);
+
+  const resultsRef = useRef<HTMLDivElement | null>(null);
+  useScrollAnimations(resultsRef, [category]);
 
   return (
     <div>
@@ -57,7 +61,7 @@ export const JournalPage: React.FC = () => {
         </div>
 
         <div className="pt-gutter-xl pb-gutter-lg">
-          <h1 className="atlas-display-xl uppercase text-on-surface">JOURNAL</h1>
+          <h1 data-anim="lines" className="atlas-display-xl uppercase text-on-surface">JOURNAL</h1>
         </div>
 
         <div className="pt-gutter-lg border-t border-outline flex flex-wrap items-center justify-between gap-gutter-md">
@@ -87,6 +91,8 @@ export const JournalPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Resultados filtrables: scope propio que se rearma al cambiar la categoría */}
+      <div ref={resultsRef} data-anim-scope="">
       {/* Featured Article */}
       {featured && (
         <section className="px-gutter-md md:px-page-margin py-section border-b border-outline">
@@ -146,13 +152,13 @@ export const JournalPage: React.FC = () => {
       {/* Remaining Essays List */}
       {rest.length > 0 && (
         <section className="px-gutter-md md:px-page-margin py-section border-b border-outline">
-          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-outline">
+          <div data-anim="stagger" className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-outline">
             {rest.map((article) => (
               <article
                 key={article.slug}
-                className="border-r border-b border-outline bg-surface p-gutter-lg flex flex-col justify-between gap-gutter-lg"
+                data-anim-item=""
+                className="group/card border-r border-b border-outline bg-surface p-gutter-lg flex flex-col justify-between gap-gutter-lg"
               >
-                <TextReveal>
                   <div className="flex flex-col gap-gutter-md">
                     <div className="flex flex-wrap items-center gap-gutter-sm font-label text-label-sm uppercase text-muted">
                       <span className="text-accent font-medium">{article.issue}</span>
@@ -166,14 +172,14 @@ export const JournalPage: React.FC = () => {
                       <AbstractPlate
                         variant={article.plateVariant}
                         label={article.issue}
-                        className="group-hover:border-accent transition-colors duration-state-change"
+                        className="group-hover/card:border-accent transition-colors duration-state-change"
                       />
                     </Link>
 
                     <h3 className="font-headline text-headline-lg-mobile md:text-[28px] md:leading-[1.15] uppercase text-on-surface">
                       <Link
                         to={`/journal/${article.slug}`}
-                        className="hover:text-accent transition-colors duration-state-change"
+                        className="group-hover/card:text-accent transition-colors duration-state-change"
                       >
                         {article.title}
                       </Link>
@@ -183,7 +189,6 @@ export const JournalPage: React.FC = () => {
                       {article.excerpt}
                     </p>
                   </div>
-                </TextReveal>
 
                 <div className="pt-gutter-md border-t border-outline-subtle flex items-center justify-between gap-gutter-md">
                   <span className="font-label text-label-sm uppercase text-muted">
@@ -194,7 +199,7 @@ export const JournalPage: React.FC = () => {
                     className="inline-flex items-center gap-gutter-xs font-label text-label-md uppercase text-on-surface hover:text-accent transition-colors duration-state-change whitespace-nowrap"
                   >
                     <span>LEER ARTÍCULO</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    <ArrowRight className="w-4 h-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:translate-x-1.5" aria-hidden="true" />
                   </Link>
                 </div>
               </article>
@@ -202,6 +207,7 @@ export const JournalPage: React.FC = () => {
           </div>
         </section>
       )}
+      </div>
     </div>
   );
 };

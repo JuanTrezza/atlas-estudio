@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { DisciplineKey, PROJECTS } from '../data/studioData';
 import { TextReveal } from './MotionPrimitives';
+import { useScrollRefresh } from '../hooks/useScrollAnimations';
 
 const FILTER_OPTIONS: { key: DisciplineKey; label: string }[] = [
   { key: 'all', label: 'TODOS' },
@@ -21,6 +22,9 @@ export const WorksSection: React.FC = () => {
   }, [activeDiscipline]);
 
   const countLabel = String(filteredProjects.length).padStart(2, '0');
+
+  // Filtrar cambia el alto de la tabla: recalcular los ScrollTriggers de abajo.
+  useScrollRefresh([activeDiscipline]);
 
   return (
     <section
@@ -121,19 +125,24 @@ export const WorksSection: React.FC = () => {
                       navigate(`/trabajos/${project.slug}`);
                     }
                   }}
-                  className="group border-b border-outline transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-on-accent cursor-pointer"
+                  className="group relative border-b border-outline hover:text-on-accent focus-visible:text-on-accent cursor-pointer"
                 >
                   <td className="py-gutter-lg pr-gutter-md font-label text-label-md tabular-nums">
-                    {project.number}
+                    {/* Relleno acento: barre de izquierda a derecha (solo transform) */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-accent origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                    />
+                    <span className="relative">{project.number}</span>
                   </td>
-                  <td className="py-gutter-lg px-gutter-md font-display text-headline-lg-mobile md:text-headline-lg uppercase">
-                    <span>{project.title}</span>
+                  <td className="py-gutter-lg px-gutter-md font-display text-headline-lg-mobile md:text-headline-lg leading-display md:leading-display uppercase">
+                    <span className="relative">{project.title}</span>
                   </td>
                   <td className="py-gutter-lg px-gutter-md font-label text-label-md uppercase hidden sm:table-cell">
-                    {project.category}
+                    <span className="relative">{project.category}</span>
                   </td>
                   <td className="py-gutter-lg pl-gutter-md text-right font-label text-label-md tabular-nums">
-                    {project.year}
+                    <span className="relative">{project.year}</span>
                   </td>
                 </tr>
               ))}

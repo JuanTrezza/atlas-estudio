@@ -21,7 +21,7 @@ export const JournalArticlePage: React.FC = () => {
           <span className="font-label text-label-md uppercase text-accent">
             ARTÍCULO NO ENCONTRADO
           </span>
-          <h1 className="atlas-display-lg uppercase text-on-surface">
+          <h1 data-anim="lines" className="atlas-display-lg uppercase text-on-surface">
             ENSAYO FUERA DE ÍNDICE
           </h1>
           <p className="font-body text-body-md text-muted">
@@ -83,12 +83,12 @@ export const JournalArticlePage: React.FC = () => {
         </div>
 
         <div className="pt-gutter-xl pb-gutter-lg max-w-5xl">
-          <h1 className="font-display text-display-md-mobile md:text-display-lg uppercase text-on-surface">
+          <h1 data-anim="lines" className="font-display text-display-md-mobile md:text-display-lg uppercase text-on-surface">
             {article.title}
           </h1>
         </div>
 
-        <p className="font-body text-body-lg-mobile md:text-[26px] md:leading-[1.35] text-muted max-w-3xl">
+        <p data-anim="fade" className="font-body text-body-lg-mobile md:text-[26px] md:leading-[1.35] text-muted max-w-3xl">
           {article.excerpt}
         </p>
       </section>
@@ -170,7 +170,7 @@ export const JournalArticlePage: React.FC = () => {
             className="py-gutter-xl md:pr-gutter-lg border-b md:border-b-0 md:border-r border-outline flex flex-col gap-gutter-xs group hover:text-accent transition-colors duration-state-change"
           >
             <span className="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase text-muted group-hover:text-accent">
-              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-1" aria-hidden="true" />
               <span>ENSAYO ANTERIOR</span>
             </span>
             <span className="font-headline text-headline-md uppercase">{prevArticle.title}</span>
@@ -182,7 +182,7 @@ export const JournalArticlePage: React.FC = () => {
           >
             <span className="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase text-muted group-hover:text-accent">
               <span>ENSAYO SIGUIENTE</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
             </span>
             <span className="font-headline text-headline-md uppercase md:text-right">
               {nextArticle.title}

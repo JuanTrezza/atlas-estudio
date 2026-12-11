@@ -48,7 +48,7 @@ export const HeroSection: React.FC = () => {
 
         {/* Giant 3-Line Display Headline */}
         <div className="pt-gutter-xl pb-gutter-xl">
-          <h1 className="atlas-display-xl uppercase text-on-surface">
+          <h1 data-anim="lines" className="atlas-display-xl uppercase text-on-surface">
             <span className="block">IDENTIDADES,</span>
             <span className="block">SITIOS WEB Y</span>
             <span className="block">MOVIMIENTO CULTURAL</span>
@@ -58,7 +58,7 @@ export const HeroSection: React.FC = () => {
         {/* Subcopy + Swiss Geometric Poster Plate */}
         <div className="grid grid-cols-12 gap-gutter-lg items-center pt-gutter-lg border-t border-outline">
           <div className="col-span-12 md:col-span-6 flex flex-col gap-gutter-md">
-            <p className="font-label text-label-lg uppercase text-on-surface max-w-xl leading-[1.35]">
+            <p data-anim="fade" className="font-label text-label-lg uppercase text-on-surface max-w-xl leading-[1.35]">
               DISEÑAMOS SISTEMAS VISUALES RIGUROSOS PARA MUSEOS, EDITORIALES, BIENALES Y ESTUDIOS DE ARQUITECTURA.
             </p>
             <div className="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm">
@@ -92,7 +92,7 @@ export const HeroSection: React.FC = () => {
 
       {/* Continuous Vermilion Marquee */}
       <div className="w-full bg-accent text-on-accent border-t border-outline overflow-hidden py-gutter-sm">
-        <div className="animate-atlas-marquee">
+        <div data-anim="marquee" className="atlas-marquee-track">
           <div className="flex items-center gap-gutter-xl pr-gutter-xl whitespace-nowrap">
             <span className="font-label text-label-lg uppercase font-medium">
               ESTUDIO ATLAS — IDENTIDADES DE MARCA

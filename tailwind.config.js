@@ -1,5 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  // Los estados hover solo aplican con puntero real (no quedan pegados en táctiles).
+  future: { hoverOnlyWhenSupported: true },
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
@@ -40,14 +42,14 @@ export default {
         label: ['"JetBrains Mono"', 'monospace'],
       },
       fontSize: {
-        'display-xl': ['136px', { lineHeight: '0.85', letterSpacing: '-0.02em', fontWeight: '400' }],
-        'display-xl-mobile': ['36px', { lineHeight: '0.92', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'display-xl': ['136px', { lineHeight: 'var(--atlas-leading-display)', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'display-xl-mobile': ['36px', { lineHeight: 'var(--atlas-leading-display)', letterSpacing: '-0.01em', fontWeight: '400' }],
         'display-stat': ['160px', { lineHeight: '0.88', letterSpacing: '-0.02em', fontWeight: '400' }],
         'display-stat-mobile': ['48px', { lineHeight: '0.95', letterSpacing: '-0.01em', fontWeight: '400' }],
-        'display-lg': ['72px', { lineHeight: '0.96', letterSpacing: '-0.02em', fontWeight: '700' }],
-        'display-lg-mobile': ['32px', { lineHeight: '1.0', letterSpacing: '-0.02em', fontWeight: '700' }],
-        'display-md': ['48px', { lineHeight: '1.02', letterSpacing: '-0.02em', fontWeight: '700' }],
-        'display-md-mobile': ['28px', { lineHeight: '1.05', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'display-lg': ['72px', { lineHeight: 'var(--atlas-leading-display)', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: 'var(--atlas-leading-display)', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: 'var(--atlas-leading-display)', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: 'var(--atlas-leading-display)', letterSpacing: '-0.01em', fontWeight: '700' }],
         'headline-lg': ['36px', { lineHeight: '1.1', letterSpacing: '-0.01em', fontWeight: '700' }],
         'headline-lg-mobile': ['24px', { lineHeight: '1.15', letterSpacing: '-0.01em', fontWeight: '700' }],
         'headline-md': ['24px', { lineHeight: '1.15', letterSpacing: '0em', fontWeight: '700' }],
@@ -57,6 +59,9 @@ export default {
         'label-lg': ['13px', { lineHeight: '1.2', letterSpacing: '0.08em', fontWeight: '500' }],
         'label-md': ['12px', { lineHeight: '1.2', letterSpacing: '0.1em', fontWeight: '500' }],
         'label-sm': ['12px', { lineHeight: '1.2', letterSpacing: '0.12em', fontWeight: '400' }],
+      },
+      lineHeight: {
+        display: 'var(--atlas-leading-display)',
       },
       transitionDuration: {
         'state-change': '120ms',

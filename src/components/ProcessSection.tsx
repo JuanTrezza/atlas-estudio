@@ -41,6 +41,7 @@ export const ProcessSection: React.FC = () => {
         <div className="relative pt-gutter-md">
           <div
             aria-hidden="true"
+            data-anim="rule-x"
             className="hidden md:block absolute top-6 left-0 right-0 h-px bg-outline"
           />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">

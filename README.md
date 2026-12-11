@@ -12,7 +12,8 @@ Sitio web de **ATLAS**, un estudio creativo **ficticio** de Buenos Aires dedicad
 - Vite
 - Tailwind CSS v3 + PostCSS
 - React Router con `HashRouter` (compatible con GitHub Pages sin configurar redirecciones)
-- [Motion](https://motion.dev) para transiciones de página y revelado de texto, con soporte de `prefers-reduced-motion`
+- [GSAP](https://gsap.com) + ScrollTrigger y SplitText para las animaciones de scroll, y [Lenis](https://lenis.darkroom.engineering) para el scroll suave. Con `prefers-reduced-motion` no se crea ninguna animación ni se activa Lenis
+- Carga diferida de las rutas secundarias (`React.lazy` + `Suspense`)
 - Íconos de [Lucide](https://lucide.dev)
 - Deploy automático a GitHub Pages con GitHub Actions
 
@@ -35,9 +36,10 @@ npm run lint      # chequeo de tipos (tsc --noEmit)
 ├── design/                        # export original de Stitch (referencia, no se publica)
 ├── public/                        # favicon, imagen Open Graph, robots.txt
 ├── src/
-│   ├── components/                # header, footer, secciones de la home, primitivas de motion
+│   ├── components/                # header, footer, secciones de la home, transición de página
 │   ├── data/studioData.ts         # contenido: proyectos, servicios, equipo, artículos
-│   ├── lib/useDocumentTitle.ts    # título de la pestaña según la ruta
+│   ├── hooks/                     # useGsapContext, useScrollAnimations, usePrefersReducedMotion
+│   ├── lib/                       # gsap.ts, animations.ts, scroll.ts (Lenis), routes.ts (lazy), useDocumentTitle.ts
 │   ├── pages/                     # una página por ruta (inicio, trabajos, estudio, servicios, journal, contacto, 404)
 │   ├── App.tsx                    # rutas
 │   ├── main.tsx                   # punto de entrada

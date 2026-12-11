@@ -22,7 +22,7 @@ export const ProjectDetailPage: React.FC = () => {
           <span className="font-label text-label-md uppercase text-accent">
             PROYECTO NO ENCONTRADO
           </span>
-          <h1 className="atlas-display-lg uppercase text-on-surface">
+          <h1 data-anim="lines" className="atlas-display-lg uppercase text-on-surface">
             FICHA INEXISTENTE EN EL ARCHIVO
           </h1>
           <p className="font-body text-body-md text-muted">
@@ -84,10 +84,10 @@ export const ProjectDetailPage: React.FC = () => {
           <span className="block font-label text-label-md uppercase text-muted mb-gutter-sm">
             {project.category}
           </span>
-          <h1 className="atlas-display-xl uppercase text-on-surface">{project.title}</h1>
+          <h1 data-anim="lines" className="atlas-display-xl uppercase text-on-surface">{project.title}</h1>
         </div>
 
-        <p className="font-body text-body-lg-mobile md:text-[28px] md:leading-[1.3] text-on-surface max-w-4xl">
+        <p data-anim="fade" className="font-body text-body-lg-mobile md:text-[28px] md:leading-[1.3] text-on-surface max-w-4xl">
           {project.summary}
         </p>
       </section>
@@ -227,10 +227,10 @@ export const ProjectDetailPage: React.FC = () => {
             className="py-gutter-xl md:pr-gutter-lg border-b md:border-b-0 md:border-r border-outline flex flex-col gap-gutter-xs group hover:text-accent transition-colors duration-state-change"
           >
             <span className="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase text-muted group-hover:text-accent">
-              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-1" aria-hidden="true" />
               <span>PROYECTO ANTERIOR</span>
             </span>
-            <span className="font-display text-headline-lg uppercase">
+            <span className="font-display text-headline-lg leading-display uppercase">
               {prevProject.number} — {prevProject.title}
             </span>
           </Link>
@@ -241,9 +241,9 @@ export const ProjectDetailPage: React.FC = () => {
           >
             <span className="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase text-muted group-hover:text-accent">
               <span>PROYECTO SIGUIENTE</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
             </span>
-            <span className="font-display text-headline-lg uppercase md:text-right">
+            <span className="font-display text-headline-lg leading-display uppercase md:text-right">
               {nextProject.number} — {nextProject.title}
             </span>
           </Link>

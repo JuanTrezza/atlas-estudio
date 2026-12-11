@@ -49,7 +49,7 @@ export const ServiciosPage: React.FC = () => {
         </div>
 
         <div className="pt-gutter-xl pb-gutter-lg">
-          <h1 className="atlas-display-xl uppercase text-on-surface">
+          <h1 data-anim="lines" className="atlas-display-xl uppercase text-on-surface">
             SERVICIOS DEL ESTUDIO
           </h1>
         </div>

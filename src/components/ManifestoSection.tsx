@@ -52,11 +52,11 @@ export const ManifestoSection: React.FC = () => {
           <TextReveal>
             <p className="font-body text-body-lg-mobile md:text-body-lg text-on-surface text-pretty">
               La cultura merece una infraestructura que perdure más allá de las tendencias pasajeras. En ATLAS rechazamos el ruido decorativo en favor de la{' '}
-              <span className="bg-accent text-on-accent px-gutter-xs font-medium">
+              <span data-anim="highlight" className="bg-accent text-on-accent px-gutter-xs font-medium">
                 claridad estructural
               </span>
               , construyendo identidades tipográficas vivas, archivos web sólidos y{' '}
-              <span className="bg-accent text-on-accent px-gutter-xs font-medium">
+              <span data-anim="highlight" className="bg-accent text-on-accent px-gutter-xs font-medium">
                 lenguajes visuales cinéticos
               </span>{' '}
               que honran el rigor de la obra que representan.

@@ -1,6 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { useGsapContext } from '../hooks/useGsapContext';
+import { EASE_OUT, gsap } from '../lib/gsap';
+import { lockScroll } from '../lib/scroll';
 
 const NAV_ITEMS = [
   { to: '/', label: 'INICIO', num: '01' },
@@ -15,6 +18,26 @@ export const Header: React.FC = () => {
   const location = useLocation();
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const menuRef = useRef<HTMLDivElement | null>(null);
+
+  // Apertura: el panel baja a pantalla completa y las opciones suben de a una
+  // desde su máscara. El foco va al botón Cerrar desde el primer frame.
+  useGsapContext(
+    menuRef,
+    ({ scope, reduced }) => {
+      if (reduced) return;
+      gsap
+        .timeline()
+        .from(scope, { yPercent: -100, duration: 0.55, ease: EASE_OUT })
+        .from(
+          scope.querySelectorAll('[data-menu-item]'),
+          { yPercent: 110, duration: 0.7, ease: EASE_OUT, stagger: 0.06 },
+          '-=0.3'
+        )
+        .from(scope.querySelectorAll('[data-menu-meta]'), { opacity: 0, duration: 0.4 }, '-=0.4');
+    },
+    [mobileMenuOpen]
+  );
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -25,8 +48,7 @@ export const Header: React.FC = () => {
   useEffect(() => {
     if (!mobileMenuOpen) return;
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const unlockScroll = lockScroll();
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -38,7 +60,7 @@ export const Header: React.FC = () => {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      unlockScroll();
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [mobileMenuOpen]);
@@ -128,7 +150,9 @@ export const Header: React.FC = () => {
       {/* Full-Screen Mobile Menu Overlay */}
       {mobileMenuOpen && (
         <div
+          ref={menuRef}
           id="atlas-mobile-menu"
+          data-lenis-prevent=""
           role="dialog"
           aria-modal="true"
           aria-label="Menú principal"
@@ -191,8 +215,13 @@ export const Header: React.FC = () => {
                   }`
                 }
               >
-                <span className="font-display text-[42px] leading-none uppercase tracking-tight">
-                  {item.label}
+                <span className="block overflow-hidden text-[42px] leading-none pt-[0.14em] -mt-[0.14em]">
+                  <span
+                    data-menu-item=""
+                    className="block font-display text-[42px] leading-none uppercase tracking-tight"
+                  >
+                    {item.label}
+                  </span>
                 </span>
                 <span className="font-label text-label-md tabular-nums text-muted-inverted">
                   {item.num}
@@ -202,7 +231,7 @@ export const Header: React.FC = () => {
           </nav>
 
           {/* Studio Footer Metadata */}
-          <div className="pt-gutter-md border-t border-muted-inverted flex flex-col gap-gutter-xs">
+          <div data-menu-meta="" className="pt-gutter-md border-t border-muted-inverted flex flex-col gap-gutter-xs">
             <span className="font-label text-label-sm uppercase text-on-surface-inverted">
               HOLA@ATLAS-ESTUDIO.COM
             </span>

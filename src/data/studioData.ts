@@ -92,10 +92,10 @@ export interface JournalArticle {
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'kunsthalle-zurich',
-    slug: 'kunsthalle-zurich',
+    id: 'kunsthalle-winterhafen',
+    slug: 'kunsthalle-winterhafen',
     number: '01',
-    title: 'KUNSTHALLE ZÜRICH',
+    title: 'KUNSTHALLE WINTERHAFEN',
     category: 'IDENTIDAD / ARCHIVO DIGITAL',
     disciplines: ['identidad', 'digital'],
     year: '2026',
@@ -121,14 +121,14 @@ export const PROJECTS: ProjectItem[] = [
     credits: [
       { role: 'DIRECCIÓN GENERAL', name: 'Lucía Valdés' },
       { role: 'ARQUITECTURA DIGITAL', name: 'Tomás Echeverría' },
-      { role: 'CURADURÍA CLIENTE', name: 'Equipo Kunsthalle' },
+      { role: 'CURADURÍA CLIENTE', name: 'Equipo Winterhafen' },
     ],
   },
   {
-    id: 'bienal-venecia',
-    slug: 'bienal-de-arquitectura-de-venecia',
+    id: 'bienal-ciudades-anfibias',
+    slug: 'bienal-de-ciudades-anfibias',
     number: '02',
-    title: 'BIENAL DE ARQUITECTURA DE VENECIA',
+    title: 'BIENAL DE CIUDADES ANFIBIAS',
     category: 'SISTEMA EXPOSITIVO / MOVIMIENTO',
     disciplines: ['identidad', 'movimiento', 'arte'],
     year: '2025',
@@ -136,7 +136,7 @@ export const PROJECTS: ProjectItem[] = [
     plateVariant: 1,
     plateCode: 'FIG. 02 — PROPORCIÓN ESPACIAL',
     summary:
-      'Dirección visual, gráfica de sala y sistema de tipografía cinética para el pabellón de investigación urbana en el Arsenale.',
+      'Dirección visual, gráfica de sala y sistema de tipografía cinética para el pabellón de investigación urbana en el antiguo arsenal.',
     challenge:
       'Articular cuarenta maquetas arquitectónicas, planos técnicos y pantallas de proyección dentro de una nave industrial de ladrillo del siglo XVI sin saturar el recorrido.',
     solution:
@@ -154,14 +154,14 @@ export const PROJECTS: ProjectItem[] = [
     credits: [
       { role: 'DIRECCIÓN DE ARTE', name: 'Clara Bevilacqua' },
       { role: 'SISTEMAS DE MOVIMIENTO', name: 'Mateo Quiroga' },
-      { role: 'PRODUCCIÓN LOCAL', name: 'Arsenale Studio' },
+      { role: 'PRODUCCIÓN LOCAL', name: 'Taller Laguna Norte' },
     ],
   },
   {
-    id: 'edition-patrick-frey',
-    slug: 'edition-patrick-frey',
+    id: 'edition-ubermass',
+    slug: 'edition-ubermass',
     number: '03',
-    title: 'EDITION PATRICK FREY',
+    title: 'EDITION ÜBERMASS',
     category: 'PLATAFORMA EDITORIAL / TIPOGRAFÍA',
     disciplines: ['digital', 'arte'],
     year: '2025',
@@ -182,19 +182,19 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: 'TÍTULOS EN CATÁLOGO', value: '340+ LIBROS' },
       { label: 'CONVERSIÓN DIRECTA', value: '+42% ANUAL' },
-      { label: 'RECONOCIMIENTO', value: 'PREMIO TDC 2025' },
+      { label: 'RECONOCIMIENTO', value: 'CÍRCULO TIPOGRÁFICO 2025' },
     ],
     credits: [
       { role: 'SISTEMA EDITORIAL', name: 'Lucía Valdés' },
       { role: 'INGENIERÍA FRONTEND', name: 'Tomás Echeverría' },
-      { role: 'EDICIÓN', name: 'Patrick Frey Zürich' },
+      { role: 'EDICIÓN', name: 'Edition Übermass' },
     ],
   },
   {
-    id: 'schaubuhne-berlin',
-    slug: 'schaubuhne-berlin',
+    id: 'buhne-nordkreuz',
+    slug: 'buhne-nordkreuz-berlin',
     number: '04',
-    title: 'SCHAUBÜHNE BERLIN',
+    title: 'BÜHNE NORDKREUZ BERLIN',
     category: 'IDENTIDAD DE TEMPORADA / TIPO CINÉTICO',
     disciplines: ['identidad', 'movimiento'],
     year: '2024',
@@ -215,19 +215,19 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: 'ESTRENOS CUBIERTOS', value: '14 OBRAS' },
       { label: 'OCUPACIÓN DE SALA', value: '96% PROMEDIO' },
-      { label: 'DISTINCIÓN', value: '100 BESTE PLAKATE' },
+      { label: 'DISTINCIÓN', value: 'MURO DE AFICHES 2024' },
     ],
     credits: [
       { role: 'MOVIMIENTO CINÉTICO', name: 'Mateo Quiroga' },
       { role: 'IDENTIDAD VISUAL', name: 'Lucía Valdés' },
-      { role: 'DRAMATURGIA', name: 'Schaubühne Team' },
+      { role: 'DRAMATURGIA', name: 'Equipo Nordkreuz' },
     ],
   },
   {
-    id: 'bauhaus-archiv',
-    slug: 'bauhaus-archiv-dessau',
+    id: 'werkschule-archiv',
+    slug: 'werkschule-archiv-dessau',
     number: '05',
-    title: 'BAUHAUS ARCHIV DESSAU',
+    title: 'WERKSCHULE ARCHIV DESSAU',
     category: 'SEÑALÉTICA / EXPERIENCIA WEB',
     disciplines: ['digital', 'arte'],
     year: '2024',
@@ -253,14 +253,14 @@ export const PROJECTS: ProjectItem[] = [
     credits: [
       { role: 'SEÑALÉTICA ESPACIAL', name: 'Clara Bevilacqua' },
       { role: 'EXPERIENCIA WEB', name: 'Tomás Echeverría' },
-      { role: 'ARCHIVO HISTÓRICO', name: 'Stiftung Bauhaus' },
+      { role: 'ARCHIVO HISTÓRICO', name: 'Stiftung Werkschule' },
     ],
   },
   {
-    id: 'sonar-barcelona',
-    slug: 'sonar-d-barcelona',
+    id: 'umbral-sonoro',
+    slug: 'umbral-sonoro-barcelona',
     number: '06',
-    title: 'SÓNAR+D BARCELONA',
+    title: 'UMBRAL SONORO BARCELONA',
     category: 'IDENTIDAD DE FESTIVAL / TRANSMISIÓN',
     disciplines: ['movimiento', 'digital'],
     year: '2023',
@@ -286,7 +286,7 @@ export const PROJECTS: ProjectItem[] = [
     credits: [
       { role: 'DIRECCIÓN CINÉTICA', name: 'Mateo Quiroga' },
       { role: 'SISTEMA DE AGENDA', name: 'Tomás Echeverría' },
-      { role: 'DIRECCIÓN FESTIVAL', name: 'Sónar+D Curatorial' },
+      { role: 'DIRECCIÓN FESTIVAL', name: 'Curaduría Umbral Sonoro' },
     ],
   },
 ];
@@ -376,7 +376,7 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
 
 export const METRICS: StudioMetric[] = [
   { target: 48, suffix: '+', label: 'INSTITUCIONES CULTURALES' },
-  { target: 14, padZero: 2, label: 'PREMIOS SUIZOS Y TDC', accent: true },
+  { target: 14, padZero: 2, label: 'PREMIOS Y DISTINCIONES', accent: true },
   { target: 7, padZero: 2, label: 'AÑOS INDEPENDIENTES' },
   { target: 3, padZero: 2, label: 'DISCIPLINAS, UN ESTUDIO' },
 ];
@@ -413,7 +413,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'SOCIA FUNDADORA — IDENTIDAD Y TIPOGRAFÍA',
     studio: 'PALERMO, BUENOS AIRES',
     since: 'DESDE 2019',
-    bio: 'Diseñadora gráfica (FADU-UBA) con maestría en Basilea. Dirige sistemas de identidad institucional, diseño editorial y jerarquías tipográficas bilingües.',
+    bio: 'Diseñadora gráfica con maestría en Basilea. Dirige sistemas de identidad institucional, diseño editorial y jerarquías tipográficas bilingües.',
     plateVariant: 6,
   },
   {
@@ -446,12 +446,12 @@ export const TEAM_MEMBERS: TeamMember[] = [
 ];
 
 export const AWARDS: AwardItem[] = [
-  { year: '2026', title: 'SWISS DESIGN AWARDS — FINALISTA EDITORIAL', project: 'KUNSTHALLE ZÜRICH', city: 'BASILEA' },
-  { year: '2025', title: 'TYPE DIRECTORS CLUB — CERTIFICATE OF EXCELLENCE', project: 'EDITION PATRICK FREY', city: 'NUEVA YORK' },
-  { year: '2024', title: '100 BESTE PLAKATE DE / AT / CH', project: 'SCHAUBÜHNE BERLIN', city: 'BERLÍN' },
-  { year: '2024', title: 'PREMIO CMD DISEÑO INSTITUCIONAL', project: 'ARCHIVO PROA 2024', city: 'BUENOS AIRES' },
-  { year: '2023', title: 'BIENAL IBEROAMERICANA DE DISEÑO — MENCIÓN', project: 'SÓNAR+D BARCELONA', city: 'MADRID' },
-  { year: '2022', title: 'RED DOT BRAND & COMMUNICATION SYSTEMS', project: 'MUSEO MODERNO CABA', city: 'ESSEN' },
+  { year: '2026', title: 'CERTAMEN ALPINO DE DISEÑO EDITORIAL — FINALISTA', project: 'KUNSTHALLE WINTERHAFEN', city: 'BASILEA' },
+  { year: '2025', title: 'CÍRCULO TIPOGRÁFICO INTERNACIONAL — CERTIFICADO DE EXCELENCIA', project: 'EDITION ÜBERMASS', city: 'NUEVA YORK' },
+  { year: '2024', title: 'MURO DE AFICHES — SELECCIÓN ANUAL', project: 'BÜHNE NORDKREUZ BERLIN', city: 'BERLÍN' },
+  { year: '2024', title: 'PREMIO DISEÑO PORTEÑO — CATEGORÍA INSTITUCIONAL', project: 'ARCHIVO CASA DEL ASTILLERO 2024', city: 'BUENOS AIRES' },
+  { year: '2023', title: 'ENCUENTRO IBÉRICO DE GRÁFICA — MENCIÓN', project: 'UMBRAL SONORO BARCELONA', city: 'MADRID' },
+  { year: '2022', title: 'GALARDÓN EUROPEO DE SISTEMAS DE MARCA', project: 'MUSEO DEL PLATA CONTEMPORÁNEO', city: 'ESSEN' },
 ];
 
 export const JOURNAL_ARTICLES: JournalArticle[] = [
@@ -504,7 +504,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       {
         heading: '01. ELIMINAR EL RUIDO DECORATIVO',
         paragraphs: [
-          'Buena parte de la gráfica audiovisual contemporánea confunde complejidad con exceso de efectos. En escenarios de gran formato —como la Schaubühne en Berlín o el auditorio de Sónar+D— el exceso visual compite con los intérpretes y agota la atención.',
+          'Buena parte de la gráfica audiovisual contemporánea confunde complejidad con exceso de efectos. En escenarios de gran formato —como la Bühne Nordkreuz en Berlín o el auditorio de Umbral Sonoro— el exceso visual compite con los intérpretes y agota la atención.',
           'Trabajamos con transiciones breves, curvas mecánicas precisas y contraste binario entre crema cálido, negro absoluto y acento bermellón. Cuando la letra se mueve sobre una grilla rígida, cada desplazamiento comunica intención dramática.',
         ],
       },
@@ -534,7 +534,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       {
         heading: '01. HONRAR LA DOBLE PÁGINA',
         paragraphs: [
-          'Al trabajar junto a Edition Patrick Frey nos propusimos evitar el clásico carrusel genérico de comercio electrónico. Un libro de fotografía se experimenta en el paso de pliego, en la relación entre la mancha tipográfica del colofón y el vacío del margen.',
+          'Al trabajar junto a Edition Übermass nos propusimos evitar el clásico carrusel genérico de comercio electrónico. Un libro de fotografía se experimenta en el paso de pliego, en la relación entre la mancha tipográfica del colofón y el vacío del margen.',
           'Diseñamos un visor de escritorio y móvil que respeta las proporciones reales del lomo y el corte, acompañado de fichas bibliográficas completas con papel, encuadernación e ISBN.',
         ],
       },

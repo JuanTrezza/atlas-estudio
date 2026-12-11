@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { AbstractPlate } from '../components/AbstractPlate';
 import { MetricsSection } from '../components/MetricsSection';
-import { TextReveal } from '../components/MotionPrimitives';
 import { AWARDS, STUDIO_LOCATIONS, TEAM_MEMBERS } from '../data/studioData';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 
@@ -40,16 +39,16 @@ export const EstudioPage: React.FC = () => {
         </div>
 
         <div className="pt-gutter-xl pb-gutter-lg">
-          <h1 className="atlas-display-xl uppercase text-on-surface">
+          <h1 data-anim="lines" className="atlas-display-xl uppercase text-on-surface">
             <span className="block">ARQUITECTURA</span>
-            <span className="block">TIPOGRAFICA DESDE</span>
+            <span className="block">TIPOGRÁFICA DESDE</span>
             <span className="block">BUENOS AIRES</span>
           </h1>
         </div>
 
         <div className="grid grid-cols-12 gap-gutter-lg pt-gutter-lg border-t border-outline items-start">
           <div className="col-span-12 lg:col-span-7">
-            <p className="font-body text-body-lg-mobile md:text-[32px] md:leading-[1.25] text-on-surface">
+            <p data-anim="fade" className="font-body text-body-lg-mobile md:text-[32px] md:leading-[1.25] text-on-surface">
               ATLAS nació en 2019 en Buenos Aires como un estudio independiente dedicado a construir sistemas visuales duraderos para museos, editoriales de arte, bienales y estudios de arquitectura.
             </p>
           </div>
@@ -94,11 +93,14 @@ export const EstudioPage: React.FC = () => {
           </div>
         </div>
 
-        <TextReveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-outline">
+        <div
+          data-anim="stagger"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-outline"
+        >
             {TEAM_MEMBERS.map((member) => (
               <article
                 key={member.code}
+                data-anim-item=""
                 className="border-r border-b border-outline bg-surface p-gutter-lg flex flex-col justify-between gap-gutter-lg"
               >
                 <div className="flex flex-col gap-gutter-md">
@@ -129,8 +131,7 @@ export const EstudioPage: React.FC = () => {
                 </div>
               </article>
             ))}
-          </div>
-        </TextReveal>
+        </div>
       </section>
 
       {/* Studio Locations */}
@@ -185,7 +186,7 @@ export const EstudioPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="border-t border-outline">
+        <div data-anim="fade" className="border-t border-outline">
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-outline">

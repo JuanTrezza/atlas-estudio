@@ -1,8 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { AbstractPlate } from '../components/AbstractPlate';
-import { TextReveal } from '../components/MotionPrimitives';
+import { useScrollAnimations } from '../hooks/useScrollAnimations';
 import { DisciplineKey, PROJECTS } from '../data/studioData';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 
@@ -24,6 +24,11 @@ export const TrabajosPage: React.FC = () => {
   }, [filter]);
 
   const countLabel = String(filtered.length).padStart(2, '0');
+
+  // La grilla es un scope propio: al filtrar se revierten sus animaciones, las
+  // tarjetas nuevas entran escalonadas y se recalculan los ScrollTriggers.
+  const gridRef = useRef<HTMLDivElement | null>(null);
+  useScrollAnimations(gridRef, [filter]);
 
   return (
     <div>
@@ -56,7 +61,7 @@ export const TrabajosPage: React.FC = () => {
         </div>
 
         <div className="pt-gutter-xl pb-gutter-lg">
-          <h1 className="atlas-display-xl uppercase text-on-surface">
+          <h1 data-anim="lines" className="atlas-display-xl uppercase text-on-surface">
             TRABAJOS SELECCIONADOS
           </h1>
         </div>
@@ -91,13 +96,18 @@ export const TrabajosPage: React.FC = () => {
 
       {/* 2-Column Swiss Project Grid */}
       <section className="relative px-gutter-md md:px-page-margin py-section border-b border-outline">
-        <div className="grid grid-cols-1 lg:grid-cols-2 border-t border-l border-outline">
+        <div
+          ref={gridRef}
+          data-anim-scope=""
+          data-anim="stagger"
+          className="grid grid-cols-1 lg:grid-cols-2 border-t border-l border-outline"
+        >
           {filtered.map((project) => (
             <article
               key={project.id}
-              className="border-r border-b border-outline bg-surface flex flex-col justify-between p-gutter-lg gap-gutter-lg"
+              data-anim-item=""
+              className="group/card border-r border-b border-outline bg-surface flex flex-col justify-between p-gutter-lg gap-gutter-lg"
             >
-              <TextReveal>
                 <div className="flex flex-col gap-gutter-md">
                   <div className="flex items-center justify-between gap-gutter-md">
                     <div className="flex items-center gap-gutter-sm font-label text-label-sm uppercase text-muted">
@@ -119,7 +129,7 @@ export const TrabajosPage: React.FC = () => {
                       variant={project.plateVariant}
                       label={project.plateCode}
                       year={project.year}
-                      className="group-hover:border-accent transition-colors duration-state-change"
+                      className="group-hover/card:border-accent transition-colors duration-state-change"
                     />
                   </Link>
 
@@ -130,7 +140,7 @@ export const TrabajosPage: React.FC = () => {
                     <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
                       <Link
                         to={`/trabajos/${project.slug}`}
-                        className="hover:text-accent transition-colors duration-state-change"
+                        className="group-hover/card:text-accent transition-colors duration-state-change"
                       >
                         {project.title}
                       </Link>
@@ -140,7 +150,6 @@ export const TrabajosPage: React.FC = () => {
                     </p>
                   </div>
                 </div>
-              </TextReveal>
 
               <div className="pt-gutter-md border-t border-outline-subtle flex items-center justify-between gap-gutter-md">
                 <span className="font-label text-label-sm uppercase text-on-surface tabular-nums">
@@ -151,7 +160,10 @@ export const TrabajosPage: React.FC = () => {
                   className="inline-flex items-center gap-gutter-sm min-h-[40px] px-gutter-md py-gutter-sm bg-primary text-on-primary border border-outline font-label text-label-md uppercase hover:bg-accent hover:text-on-accent transition-colors duration-state-change whitespace-nowrap shrink-0"
                 >
                   <span>VER CASO</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <ArrowRight
+                    className="w-4 h-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:translate-x-1.5"
+                    aria-hidden="true"
+                  />
                 </Link>
               </div>
             </article>

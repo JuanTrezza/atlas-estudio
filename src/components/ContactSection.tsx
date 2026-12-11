@@ -142,7 +142,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   setInstitution(e.target.value);
                   if (errors.institution) setErrors((prev) => ({ ...prev, institution: undefined }));
                 }}
-                placeholder="Fundación Proa"
+                placeholder="Fundación Casa del Astillero"
                 className={`w-full px-gutter-md py-gutter-md bg-surface text-on-surface placeholder:text-muted border rounded-none font-body text-body-md focus:outline-none ${
                   errors.institution ? 'border-accent' : 'border-outline focus:border-accent'
                 }`}

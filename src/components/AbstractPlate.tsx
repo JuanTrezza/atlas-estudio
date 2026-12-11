@@ -29,7 +29,7 @@ export const AbstractPlate: React.FC<AbstractPlateProps> = ({
       >
         <rect x="0" y="0" width="480" height={h} fill="#0D0D0D" />
 
-        {/* Variant 0: Half-circle + Vermilion square + grid lines (Hero / Kunsthalle) */}
+        {/* Variant 0: Half-circle + Vermilion square + grid lines (Hero / Winterhafen) */}
         {index === 0 && (
           <>
             <circle cx="96" cy={h / 2} r={aspect === 'hero' ? 68 : 104} fill="#EDE8DC" />
@@ -75,7 +75,7 @@ export const AbstractPlate: React.FC<AbstractPlateProps> = ({
           </>
         )}
 
-        {/* Variant 2: Edition Patrick Frey — Book Spread Symmetry */}
+        {/* Variant 2: Edition Übermass — Book Spread Symmetry */}
         {index === 2 && (
           <>
             <rect x="36" y="40" width="196" height="240" fill="#EDE8DC" />
@@ -90,7 +90,7 @@ export const AbstractPlate: React.FC<AbstractPlateProps> = ({
           </>
         )}
 
-        {/* Variant 3: Schaubühne Berlin — Kinetic Diagonal Tension */}
+        {/* Variant 3: Bühne Nordkreuz Berlin — Kinetic Diagonal Tension */}
         {index === 3 && (
           <>
             <polygon points="32,284 176,36 320,284" fill="#FF3B1F" />
@@ -103,7 +103,7 @@ export const AbstractPlate: React.FC<AbstractPlateProps> = ({
           </>
         )}
 
-        {/* Variant 4: Bauhaus Archiv Dessau — Monolith & Axis */}
+        {/* Variant 4: Werkschule Archiv Dessau — Monolith & Axis */}
         {index === 4 && (
           <>
             <rect x="40" y="32" width="112" height="256" fill="#EDE8DC" />
@@ -117,7 +117,7 @@ export const AbstractPlate: React.FC<AbstractPlateProps> = ({
           </>
         )}
 
-        {/* Variant 5: Sónar+D Barcelona — Acoustic Frequency Bars */}
+        {/* Variant 5: Umbral Sonoro Barcelona — Acoustic Frequency Bars */}
         {index === 5 && (
           <>
             <rect x="32" y="116" width="28" height="168" fill="#EDE8DC" />

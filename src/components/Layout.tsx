@@ -1,10 +1,12 @@
-import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'motion/react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Header } from './Header';
 import { Footer, FooterChannel } from './Footer';
 import { LegalModal } from './LegalModal';
-import { PageTransition, usePrefersReducedMotion } from './MotionPrimitives';
+import { useGsapContext } from '../hooks/useGsapContext';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { gsap, ScrollTrigger } from '../lib/gsap';
+import { preloadAllRoutes } from '../lib/routes';
+import { startSmoothScroll } from '../lib/scroll';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -12,18 +14,58 @@ interface LayoutProps {
 
 export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const [footerChannel, setFooterChannel] = useState<FooterChannel | null>(null);
-  const location = useLocation();
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const reducedMotion = usePrefersReducedMotion();
 
+  // Scroll suave con Lenis, solo si el usuario no pidió movimiento reducido.
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: reducedMotion ? 'auto' : 'smooth',
+    if (reducedMotion) return;
+    return startSmoothScroll();
+  }, [reducedMotion]);
+
+  // Las webfonts cambian alturas de línea: recalcular triggers cuando cargan.
+  // Después, precargar en segundo plano los chunks de las demás rutas.
+  useEffect(() => {
+    let cancelled = false;
+    document.fonts?.ready.then(() => {
+      if (!cancelled) ScrollTrigger.refresh();
     });
-  }, [location.pathname, reducedMotion]);
+    const idle = window.setTimeout(preloadAllRoutes, 2500);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(idle);
+    };
+  }, []);
+
+  // Al cargar, la retícula de fondo y las reglas laterales se dibujan de arriba hacia abajo.
+  useGsapContext(rootRef, ({ scope, reduced }) => {
+    if (reduced) return;
+    gsap.from(scope.querySelectorAll('[data-anim="grid-col"]'), {
+      scaleY: 0,
+      transformOrigin: 'center top',
+      duration: 1.6,
+      ease: 'expo.inOut',
+      stagger: 0.05,
+    });
+    gsap.from(scope.querySelectorAll('[data-anim="ruler"]'), {
+      scaleY: 0,
+      transformOrigin: 'center top',
+      duration: 1.8,
+      ease: 'expo.inOut',
+    });
+  });
+
+  // Con HashRouter, href="#main-content" cambiaría la ruta: el skip link mueve el foco a mano.
+  const skipToContent = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    document.getElementById('main-content')?.focus();
+  };
 
   return (
-    <div className="relative min-h-screen w-full bg-surface text-on-surface border-x border-outline flex flex-col">
+    <div
+      ref={rootRef}
+      className="relative min-h-screen w-full bg-surface text-on-surface border-x border-outline flex flex-col"
+    >
       {/* Visible 12-Column Swiss Background Grid */}
       <div
         aria-hidden="true"
@@ -31,7 +73,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       >
         <div className="grid grid-cols-12 h-full w-full border-l border-outline-subtle">
           {Array.from({ length: 12 }).map((_, idx) => (
-            <div key={idx} className="border-r border-outline-subtle h-full" />
+            <div key={idx} data-anim="grid-col" className="border-r border-outline-subtle h-full" />
           ))}
         </div>
       </div>
@@ -41,7 +83,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
         aria-hidden="true"
         className="pointer-events-none absolute left-0 top-0 bottom-0 w-4 z-20 hidden lg:flex flex-col justify-between border-r border-outline-subtle bg-surface"
       >
-        <svg className="w-full h-full text-outline" preserveAspectRatio="none">
+        <svg data-anim="ruler" className="w-full h-full text-outline" preserveAspectRatio="none">
           <defs>
             <pattern id="ruler-ticks-left" width="16" height="40" patternUnits="userSpaceOnUse">
               <line x1="0" y1="0" x2="10" y2="0" stroke="currentColor" strokeWidth="1" />
@@ -59,7 +101,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
         aria-hidden="true"
         className="pointer-events-none absolute right-0 top-0 bottom-0 w-4 z-20 hidden lg:flex flex-col justify-between border-l border-outline-subtle bg-surface"
       >
-        <svg className="w-full h-full text-outline" preserveAspectRatio="none">
+        <svg data-anim="ruler" className="w-full h-full text-outline" preserveAspectRatio="none">
           <defs>
             <pattern id="ruler-ticks-right" width="16" height="40" patternUnits="userSpaceOnUse">
               <line x1="6" y1="0" x2="16" y2="0" stroke="currentColor" strokeWidth="1" />
@@ -75,6 +117,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       {/* Skip Link for Keyboard Accessibility */}
       <a
         href="#main-content"
+        onClick={skipToContent}
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-accent text-on-accent px-gutter-md py-gutter-sm font-label text-label-md uppercase"
       >
         IR AL CONTENIDO PRINCIPAL
@@ -82,12 +125,8 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
       <Header />
 
-      <main id="main-content" className="relative z-10 flex-1">
-        <AnimatePresence mode="wait">
-          <PageTransition key={location.pathname} routeKey={location.pathname}>
-            {children}
-          </PageTransition>
-        </AnimatePresence>
+      <main id="main-content" tabIndex={-1} className="relative z-10 flex-1 outline-none">
+        {children}
       </main>
 
       <Footer onOpenChannel={setFooterChannel} />

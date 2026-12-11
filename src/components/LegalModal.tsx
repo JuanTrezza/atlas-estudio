@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { FooterChannel } from './Footer';
+import { lockScroll } from '../lib/scroll';
 
 interface LegalModalProps {
   channel: FooterChannel | null;
@@ -56,7 +57,11 @@ export const LegalModal: React.FC<LegalModalProps> = ({ channel, onClose }) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
+    const unlockScroll = lockScroll();
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      unlockScroll();
+    };
   }, [channel, onClose]);
 
   if (!channel) return null;
@@ -68,6 +73,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ channel, onClose }) => {
       role="dialog"
       aria-modal="true"
       aria-labelledby="footer-modal-title"
+      data-lenis-prevent=""
       className="fixed inset-0 z-50 flex items-center justify-center bg-surface-inverted/80 p-gutter-md"
       onClick={onClose}
     >
